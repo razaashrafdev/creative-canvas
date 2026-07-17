@@ -106,7 +106,7 @@ function CaseStudy() {
               <div>
                 <p className="text-xs uppercase tracking-widest text-muted-foreground">Deliverables</p>
                 <ul className="mt-2 space-y-1 text-lg font-medium">
-                  {project.deliverables.map((d) => (
+                  {project.deliverables.map((d: string) => (
                     <li key={d}>— {d}</li>
                   ))}
                 </ul>

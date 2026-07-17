@@ -1,13 +1,16 @@
 import * as Icons from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { services } from "@/content/portfolio";
-import { Reveal, RevealStagger, revealItem } from "./Reveal";
+import { RevealStagger, revealItem } from "./Reveal";
 import { motion } from "framer-motion";
+
+const iconMap = Icons as unknown as Record<string, LucideIcon>;
 
 export function ServicesGrid() {
   return (
     <RevealStagger className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {services.map((s) => {
-        const Icon = (Icons[s.icon as keyof typeof Icons] as React.ComponentType<{ className?: string }>) ?? Icons.Star;
+      {services.map((s, i) => {
+        const Icon = iconMap[s.icon] ?? Icons.Star;
         return (
           <motion.article
             key={s.title}
@@ -19,14 +22,15 @@ export function ServicesGrid() {
               <div className="grid h-14 w-14 place-items-center rounded-2xl border border-border-strong bg-background text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                 <Icon className="h-6 w-6" strokeWidth={1.5} />
               </div>
-              <span className="text-xs uppercase tracking-widest text-muted-foreground">{String((services.indexOf(s) + 1)).padStart(2, "0")}</span>
+              <span className="text-xs uppercase tracking-widest text-muted-foreground">
+                {String(i + 1).padStart(2, "0")}
+              </span>
             </div>
             <h3 className="relative mt-8 text-2xl font-semibold tracking-tight">{s.title}</h3>
             <p className="relative mt-3 text-sm leading-relaxed text-muted-foreground">{s.description}</p>
           </motion.article>
         );
       })}
-      <Reveal />
     </RevealStagger>
   );
 }
