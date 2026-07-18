@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import { ArrowUp } from "lucide-react";
 import { designer } from "@/content/portfolio";
 
@@ -28,11 +27,11 @@ export function SiteFooter() {
           <div>
             <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">Explore</p>
             <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
-              <li><Link to="/about" className="hover:text-foreground">About</Link></li>
-              <li><Link to="/services" className="hover:text-foreground">Services</Link></li>
-              <li><Link to="/portfolio" className="hover:text-foreground">Work</Link></li>
-              <li><Link to="/process" className="hover:text-foreground">Process</Link></li>
-              <li><Link to="/contact" className="hover:text-foreground">Contact</Link></li>
+              <li><a href="#about" className="hover:text-foreground">About</a></li>
+              <li><a href="#services" className="hover:text-foreground">Services</a></li>
+              <li><a href="#work" className="hover:text-foreground">Work</a></li>
+              <li><a href="#process" className="hover:text-foreground">Process</a></li>
+              <li><a href="#cta" className="hover:text-foreground">Contact</a></li>
             </ul>
           </div>
 

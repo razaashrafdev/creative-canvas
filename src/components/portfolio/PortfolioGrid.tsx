@@ -1,7 +1,7 @@
-import { Link } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useMemo, useState } from "react";
+import { useNavigate } from "@tanstack/react-router";
 import { categories, projects, type Project } from "@/content/portfolio";
 
 export function PortfolioGrid({ limit }: { limit?: number }) {
@@ -42,6 +42,7 @@ export function PortfolioGrid({ limit }: { limit?: number }) {
 }
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
+  const navigate = useNavigate();
   const spans = [
     "sm:row-span-2",
     "",
@@ -61,11 +62,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       transition={{ duration: 0.5, delay: index * 0.04 }}
       className={`group relative overflow-hidden rounded-3xl border border-border bg-card ${spans[index % spans.length]}`}
     >
-      <Link
-        to="/portfolio/$slug"
-        params={{ slug: project.slug }}
-        className="block h-full"
-      >
+      <div className="block h-full">
         <div className="relative aspect-[4/5] w-full overflow-hidden sm:aspect-auto sm:h-full sm:min-h-[380px]">
           <img
             src={project.cover}
@@ -87,12 +84,19 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               <p className="truncate text-xs uppercase tracking-widest text-muted-foreground">{project.client}</p>
               <h3 className="mt-1 truncate text-2xl font-semibold tracking-tight">{project.title}</h3>
             </div>
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-border-strong bg-background/60 backdrop-blur transition-all group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                navigate({ to: "/project/$slug", params: { slug: project.slug } });
+              }}
+              className="cursor-pointer grid h-11 w-11 shrink-0 place-items-center rounded-full border border-border-strong bg-background/60 backdrop-blur transition-all group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground"
+            >
               <ArrowUpRight className="h-4 w-4" />
-            </span>
+            </button>
           </div>
         </div>
-      </Link>
+      </div>
     </motion.article>
   );
 }
