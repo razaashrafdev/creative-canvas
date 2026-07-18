@@ -7,10 +7,9 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "@/components/portfolio/SiteHeader";
 import { SiteFooter } from "@/components/portfolio/SiteFooter";
 import { ScrollProgress } from "@/components/portfolio/ScrollProgress";
@@ -42,9 +41,6 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -80,24 +76,24 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Ayaan Kapoor — Independent Graphic Designer" },
+      { title: "Shumaila Parveen — Independent Graphic Designer" },
       {
         name: "description",
         content:
-          "Independent graphic designer building brand identities, editorial systems, and packaging. Nine years in practice, working worldwide from Mumbai.",
+          "Independent graphic designer building brand identities, editorial systems, and packaging.",
       },
-      { name: "author", content: "Ayaan Kapoor" },
+      { name: "author", content: "Shumaila Parveen" },
       { name: "theme-color", content: "#050505" },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "Ayaan Kapoor — Studio" },
-      { property: "og:title", content: "Ayaan Kapoor — Independent Graphic Designer" },
+      { property: "og:site_name", content: "Shumaila Parveen — Studio" },
+      { property: "og:title", content: "Shumaila Parveen — Independent Graphic Designer" },
       {
         property: "og:description",
         content:
           "Brand identity, editorial, and packaging design for founders and creative teams.",
       },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@ayaankapoor" },
+      { name: "twitter:site", content: "@shumaila" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -132,6 +128,16 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
+  const isAdmin = router.state.location.pathname.startsWith("/admin");
+
+  if (isAdmin) {
+    return (
+      <QueryClientProvider client={queryClient}>
+        <Outlet />
+      </QueryClientProvider>
+    );
+  }
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -140,7 +146,6 @@ function RootComponent() {
       <CustomCursor />
       <SiteHeader />
       <main className="relative">
-        {/* Required: nested routes render here. */}
         <Outlet />
       </main>
       <SiteFooter />

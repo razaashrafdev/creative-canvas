@@ -1,4 +1,3 @@
-import { Link, type LinkProps } from "@tanstack/react-router";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import { useRef, type ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
@@ -37,37 +36,6 @@ function useMagnet() {
   return { ref, sx, sy, onMove, onLeave };
 }
 
-export function MagneticLink({
-  to,
-  children,
-  variant = "primary",
-  withArrow = true,
-  className,
-  ...rest
-}: {
-  to: LinkProps["to"];
-  children: ReactNode;
-  variant?: Variant;
-  withArrow?: boolean;
-  className?: string;
-} & Omit<LinkProps, "to" | "children" | "className">) {
-  const { ref, sx, sy, onMove, onLeave } = useMagnet();
-  return (
-    <motion.span
-      ref={ref as React.RefObject<HTMLSpanElement>}
-      style={{ x: sx, y: sy }}
-      onMouseMove={onMove}
-      onMouseLeave={onLeave}
-      className="inline-block"
-    >
-      <Link to={to} {...rest} className={`${base} ${variants[variant]} ${className ?? ""}`}>
-        {children}
-        {withArrow && <ArrowUpRight className="h-4 w-4" />}
-      </Link>
-    </motion.span>
-  );
-}
-
 export function MagneticAnchor({
   href,
   children,
@@ -102,34 +70,4 @@ export function MagneticAnchor({
   );
 }
 
-export function MagneticButton({
-  onClick,
-  children,
-  variant = "primary",
-  withArrow = false,
-  className,
-  type = "button",
-}: {
-  onClick?: () => void;
-  children: ReactNode;
-  variant?: Variant;
-  withArrow?: boolean;
-  className?: string;
-  type?: "button" | "submit" | "reset";
-}) {
-  const { ref, sx, sy, onMove, onLeave } = useMagnet();
-  return (
-    <motion.button
-      ref={ref as React.RefObject<HTMLButtonElement>}
-      type={type}
-      onClick={onClick}
-      style={{ x: sx, y: sy }}
-      onMouseMove={onMove}
-      onMouseLeave={onLeave}
-      className={`${base} ${variants[variant]} ${className ?? ""}`}
-    >
-      {children}
-      {withArrow && <ArrowUpRight className="h-4 w-4" />}
-    </motion.button>
-  );
-}
+

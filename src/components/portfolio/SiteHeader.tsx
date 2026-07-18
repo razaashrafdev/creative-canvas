@@ -1,33 +1,50 @@
-import { Link, useRouterState } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
-import { MagneticLink } from "./MagneticButton";
+import { useCallback, useEffect, useState } from "react";
+import { MagneticAnchor } from "./MagneticButton";
 
 const nav = [
-  { to: "/", label: "Home" },
-  { to: "/about", label: "About" },
-  { to: "/services", label: "Services" },
-  { to: "/portfolio", label: "Work" },
-  { to: "/process", label: "Process" },
-  { to: "/contact", label: "Contact" },
+  { id: "hero", label: "Home" },
+  { id: "services", label: "Services" },
+  { id: "process", label: "Process" },
+  { id: "work", label: "Work" },
+  { id: "testimonials", label: "Testimonials" },
+  { id: "cta", label: "Contact" },
 ] as const;
 
+function scrollTo(id: string) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: "smooth" });
+}
+
 export function SiteHeader() {
-  const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+  const handleScroll = useCallback(() => {
+    setScrolled(window.scrollY > 24);
+
+    const sections = nav.map((n) => document.getElementById(n.id)).filter(Boolean) as HTMLElement[];
+    const offset = 120;
+    let current = "";
+    for (const s of sections) {
+      if (s.getBoundingClientRect().top <= offset) {
+        current = s.id;
+      }
+    }
+    setActive(current);
   }, []);
 
   useEffect(() => {
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [handleScroll]);
+
+  useEffect(() => {
     setOpen(false);
-  }, [pathname]);
+  }, [active]);
 
   return (
     <>
@@ -39,49 +56,43 @@ export function SiteHeader() {
         }`}
       >
         <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-4 py-4 sm:px-6 md:grid-cols-[1fr_auto_1fr] md:py-5">
-          <Link
-            to="/"
-            className="flex min-w-0 items-center gap-2 text-base font-semibold tracking-tight"
+          <button
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="flex min-w-0 cursor-pointer items-center gap-2 text-base font-semibold tracking-tight"
           >
-            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground text-sm font-bold">A</span>
-            <span className="truncate">Ayaan Kapoor</span>
-          </Link>
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground text-sm font-bold">S</span>
+            <span className="truncate">Shumaila Parveen</span>
+          </button>
 
           <nav className="hidden md:block">
             <ul className="flex items-center gap-1 rounded-full border border-border bg-surface/60 px-2 py-1 backdrop-blur">
-              {nav.map((item) => {
-                const active =
-                  item.to === "/"
-                    ? pathname === "/"
-                    : pathname === item.to || pathname.startsWith(item.to + "/");
-                return (
-                  <li key={item.to}>
-                    <Link
-                      to={item.to}
-                      className="relative rounded-full px-4 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
-                    >
-                      {active && (
-                        <motion.span
-                          layoutId="nav-active"
-                          className="absolute inset-0 -z-0 rounded-full bg-primary/15 ring-1 ring-primary/40"
-                          transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                        />
-                      )}
-                      <span className={`relative z-10 ${active ? "text-foreground" : ""}`}>
-                        {item.label}
-                      </span>
-                    </Link>
-                  </li>
-                );
-              })}
+              {nav.map((item) => (
+                <li key={item.id}>
+                  <button
+                    onClick={() => scrollTo(item.id)}
+                    className="relative cursor-pointer rounded-full px-4 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                  >
+                    {active === item.id && (
+                      <motion.span
+                        layoutId="nav-active"
+                        className="absolute inset-0 -z-0 rounded-full bg-primary/15 ring-1 ring-primary/40"
+                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      />
+                    )}
+                    <span className={`relative z-10 ${active === item.id ? "text-foreground" : ""}`}>
+                      {item.label}
+                    </span>
+                  </button>
+                </li>
+              ))}
             </ul>
           </nav>
 
           <div className="flex items-center justify-end gap-2">
             <div className="hidden md:block">
-              <MagneticLink to="/contact" variant="primary" className="!py-2 !px-5 text-xs">
+              <MagneticAnchor href="#cta" variant="primary" className="!py-2 !px-5 text-xs">
                 Let's talk
-              </MagneticLink>
+              </MagneticAnchor>
             </div>
             <button
               type="button"
@@ -125,22 +136,22 @@ export function SiteHeader() {
                 <ul className="flex flex-col gap-1">
                   {nav.map((item, i) => (
                     <motion.li
-                      key={item.to}
+                      key={item.id}
                       initial={{ opacity: 0, x: 24 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: 0.1 + i * 0.05 }}
                     >
-                      <Link
-                        to={item.to}
-                        className="block border-b border-border py-4 text-3xl font-semibold tracking-tight"
+                      <button
+                        onClick={() => scrollTo(item.id)}
+                        className="block w-full cursor-pointer border-b border-border py-4 text-left text-3xl font-semibold tracking-tight"
                       >
                         {item.label}
-                      </Link>
+                      </button>
                     </motion.li>
                   ))}
                 </ul>
                 <div className="mt-10">
-                  <MagneticLink to="/contact" variant="primary">Start a project</MagneticLink>
+                  <MagneticAnchor href="#cta" variant="primary">Start a project</MagneticAnchor>
                 </div>
               </nav>
             </motion.div>

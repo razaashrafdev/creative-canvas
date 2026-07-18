@@ -1,13 +1,13 @@
 import { motion } from "framer-motion";
 import { ArrowDown, Award, Sparkle } from "lucide-react";
 import { designer } from "@/content/portfolio";
-import { MagneticLink, MagneticAnchor } from "./MagneticButton";
+import { MagneticAnchor } from "./MagneticButton";
 import { OrangeBlobs, GridBackdrop } from "./OrangeBlobs";
 import { AnimatedNumber } from "./AnimatedNumber";
 
 export function Hero() {
   return (
-    <section className="relative isolate overflow-hidden pt-28 md:pt-32">
+    <section id="hero" className="relative isolate overflow-hidden pt-28 md:pt-32">
       <OrangeBlobs />
       <GridBackdrop />
 
@@ -50,8 +50,8 @@ export function Hero() {
             transition={{ duration: 0.7, delay: 0.3 }}
             className="mt-8 flex flex-wrap items-center gap-3"
           >
-            <MagneticLink to="/portfolio" variant="primary">See selected work</MagneticLink>
-            <MagneticLink to="/contact" variant="ghost">Start a project</MagneticLink>
+            <MagneticAnchor href="#work" variant="primary">See selected work</MagneticAnchor>
+            <MagneticAnchor href="#cta" variant="ghost">Start a project</MagneticAnchor>
           </motion.div>
 
           <div className="mt-14 grid grid-cols-2 gap-6 border-t border-border/60 pt-8 sm:grid-cols-4">
