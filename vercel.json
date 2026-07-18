@@ -1,6 +1,3 @@
 {
-  "buildCommand": "NITRO_PRESET=vercel vite build",
-  "outputDirectory": "dist",
-  "installCommand": "npm install",
-  "framework": null
+  "framework": "tanstack-start"
 }
