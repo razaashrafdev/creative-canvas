@@ -25,49 +25,56 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">Explore</p>
+            <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+              Explore
+            </p>
             <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
-              <li><a href="#about" className="hover:text-foreground">About</a></li>
-              <li><a href="#services" className="hover:text-foreground">Services</a></li>
-              <li><a href="#work" className="hover:text-foreground">Work</a></li>
-              <li><a href="#process" className="hover:text-foreground">Process</a></li>
-              <li><a href="#cta" className="hover:text-foreground">Contact</a></li>
+              <li>
+                <a href="#about" className="hover:text-foreground">
+                  About
+                </a>
+              </li>
+              <li>
+                <a href="#services" className="hover:text-foreground">
+                  Services
+                </a>
+              </li>
+              <li>
+                <a href="#work" className="hover:text-foreground">
+                  Work
+                </a>
+              </li>
+              <li>
+                <a href="#process" className="hover:text-foreground">
+                  Process
+                </a>
+              </li>
+              <li>
+                <a href="#cta" className="hover:text-foreground">
+                  Contact
+                </a>
+              </li>
             </ul>
           </div>
 
           <div>
-            <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">Elsewhere</p>
+            <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+              Elsewhere
+            </p>
             <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
               {designer.socials.map((s) => (
                 <li key={s.label}>
-                  <a href={s.href} target="_blank" rel="noreferrer" className="hover:text-foreground">
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:text-foreground"
+                  >
                     {s.label}
                   </a>
                 </li>
               ))}
             </ul>
-          </div>
-
-          <div>
-            <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">Newsletter</p>
-            <p className="mt-4 text-sm text-muted-foreground">Quarterly notes on the work. No spam.</p>
-            <form
-              onSubmit={(e) => e.preventDefault()}
-              className="mt-4 flex items-center gap-2 rounded-full border border-border-strong bg-background p-1.5"
-            >
-              <input
-                type="email"
-                required
-                placeholder="you@studio.com"
-                className="min-w-0 flex-1 bg-transparent px-3 py-2 text-sm outline-none placeholder:text-muted-foreground"
-              />
-              <button
-                type="submit"
-                className="shrink-0 rounded-full bg-primary px-4 py-2 text-xs font-medium text-primary-foreground hover:bg-accent"
-              >
-                Join
-              </button>
-            </form>
           </div>
         </div>
 

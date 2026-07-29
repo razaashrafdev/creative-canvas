@@ -7,12 +7,9 @@ type Variant = "primary" | "ghost" | "outline";
 const base =
   "relative inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium tracking-wide transition-colors duration-300 will-change-transform";
 const variants: Record<Variant, string> = {
-  primary:
-    "bg-primary text-primary-foreground hover:bg-accent [box-shadow:var(--shadow-glow)]",
-  ghost:
-    "border border-border-strong text-foreground hover:bg-primary/10 hover:border-primary",
-  outline:
-    "border border-primary text-primary hover:bg-primary hover:text-primary-foreground",
+  primary: "bg-primary text-primary-foreground hover:bg-accent [box-shadow:var(--shadow-glow)]",
+  ghost: "border border-border-strong text-foreground hover:bg-primary/10 hover:border-primary",
+  outline: "border border-primary text-primary hover:bg-primary hover:text-primary-foreground",
 };
 
 function useMagnet() {
@@ -62,12 +59,15 @@ export function MagneticAnchor({
       onMouseLeave={onLeave}
       className="inline-block"
     >
-      <a href={href} target={target} rel={rel} className={`${base} ${variants[variant]} ${className ?? ""}`}>
+      <a
+        href={href}
+        target={target}
+        rel={rel}
+        className={`${base} ${variants[variant]} ${className ?? ""}`}
+      >
         {children}
         {withArrow && <ArrowUpRight className="h-4 w-4" />}
       </a>
     </motion.span>
   );
 }
-
-

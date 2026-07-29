@@ -8,6 +8,7 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import { type ReactNode } from "react";
+import { ArrowLeft, Home } from "lucide-react";
 
 import appCss from "../styles.css?url";
 import { SiteHeader } from "@/components/portfolio/SiteHeader";
@@ -18,21 +19,44 @@ import { CustomCursor } from "@/components/portfolio/CustomCursor";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-[8rem] font-semibold leading-none tracking-tight text-gradient-orange">404</h1>
-        <h2 className="mt-4 text-xl font-semibold">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background px-4">
+      {/* Decorative blobs */}
+      <div className="pointer-events-none absolute -left-32 top-10 h-[420px] w-[420px] animate-float-slow rounded-full bg-primary/20 blur-[120px]" />
+      <div className="pointer-events-none absolute right-[-8rem] top-40 h-[520px] w-[520px] animate-blob rounded-full bg-accent/15 blur-[140px]" />
+      <div className="pointer-events-none absolute bottom-[-6rem] left-1/3 h-[380px] w-[380px] animate-float-slow rounded-full bg-primary/10 blur-[110px]" />
+
+      <div className="relative z-10 max-w-lg text-center">
+        <h1 className="text-[clamp(6rem,20vw,12rem)] font-semibold leading-none tracking-tight text-gradient-orange">
+          404
+        </h1>
+
+        <div className="mx-auto mt-6 h-px w-24 bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
+        <h2 className="mt-6 text-2xl font-semibold tracking-tight sm:text-3xl">Page not found</h2>
+        <p className="mt-3 text-base leading-relaxed text-muted-foreground">
           The page you're looking for doesn't exist — or it moved to another shelf.
         </p>
-        <div className="mt-6">
+
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-accent"
+            className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:bg-accent hover:shadow-xl hover:shadow-primary/30"
           >
+            <Home className="h-4 w-4" />
             Back to studio
           </Link>
+          <button
+            type="button"
+            onClick={() => window.history.back()}
+            className="inline-flex items-center gap-2 rounded-full border border-border-strong px-6 py-3 text-sm font-medium text-muted-foreground transition-all hover:border-primary hover:bg-primary/5 hover:text-foreground"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Go back
+          </button>
         </div>
+
+        <p className="mt-10 text-xs uppercase tracking-[0.2em] text-muted-foreground/60">
+          Error 404 — Lost in the pixels
+        </p>
       </div>
     </div>
   );
@@ -43,26 +67,39 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   const router = useRouter();
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight">This page didn't load</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong. Try again or head back home.
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background px-4">
+      {/* Decorative blobs */}
+      <div className="pointer-events-none absolute -left-32 top-10 h-[420px] w-[420px] animate-float-slow rounded-full bg-primary/20 blur-[120px]" />
+      <div className="pointer-events-none absolute right-[-8rem] top-40 h-[520px] w-[520px] animate-blob rounded-full bg-accent/15 blur-[140px]" />
+      <div className="pointer-events-none absolute bottom-[-6rem] left-1/3 h-[380px] w-[380px] animate-float-slow rounded-full bg-primary/10 blur-[110px]" />
+
+      <div className="relative z-10 max-w-lg text-center">
+        <div className="mx-auto grid h-20 w-20 place-items-center rounded-full border border-destructive/30 bg-destructive/10">
+          <span className="text-3xl font-semibold text-destructive">!</span>
+        </div>
+
+        <h1 className="mt-6 text-2xl font-semibold tracking-tight sm:text-3xl">
+          Something went wrong
+        </h1>
+        <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+          An unexpected error occurred. Try again or head back home.
         </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
+
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <button
             onClick={() => {
               router.invalidate();
               reset();
             }}
-            className="rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-accent"
+            className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:bg-accent hover:shadow-xl hover:shadow-primary/30"
           >
             Try again
           </button>
           <a
             href="/"
-            className="rounded-full border border-border-strong px-5 py-2.5 text-sm font-medium hover:border-primary"
+            className="inline-flex items-center gap-2 rounded-full border border-border-strong px-6 py-3 text-sm font-medium text-muted-foreground transition-all hover:border-primary hover:bg-primary/5 hover:text-foreground"
           >
+            <Home className="h-4 w-4" />
             Go home
           </a>
         </div>
@@ -89,8 +126,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:title", content: "Shumaila Parveen — Independent Graphic Designer" },
       {
         property: "og:description",
-        content:
-          "Brand identity, editorial, and packaging design for founders and creative teams.",
+        content: "Brand identity, editorial, and packaging design for founders and creative teams.",
       },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@shumaila" },

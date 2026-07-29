@@ -1,6 +1,7 @@
+import { useState, useEffect } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 
-export function ScrollProgress() {
+function ScrollProgressBar() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.2 });
 
@@ -11,4 +12,16 @@ export function ScrollProgress() {
       aria-hidden
     />
   );
+}
+
+export function ScrollProgress() {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) return null;
+
+  return <ScrollProgressBar />;
 }

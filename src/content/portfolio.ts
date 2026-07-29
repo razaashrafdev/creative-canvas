@@ -12,21 +12,21 @@ import avatar2 from "@/assets/avatar-2.jpg";
 import avatar3 from "@/assets/avatar-3.jpg";
 import avatar4 from "@/assets/avatar-4.jpg";
 
-
 export const designer = {
   name: "Shumaila Parveen",
   role: "Independent Graphic Designer",
-  tagline: "Design that feels inevitable.",
-  location: "Mumbai — Working worldwide",
+  tagline: "Design that feels inevitable",
+  location: "Karachi based — Working worldwide",
   bio: "I'm a graphic designer with nine years of practice across brand identity, editorial, and packaging. I partner with founders and creative teams to shape work that reads clearly, ages well, and carries a point of view.",
   longBio:
     "My studio is small on purpose. Every project runs through me from the first sketch to the final deliverables — no handoffs, no dilution. I've built identity systems for restaurants, fashion labels, publishers, and early-stage tech. The work sits at the intersection of Swiss discipline and warmer, human-made craft.",
   email: "hello@shumaila.studio",
+  whatsappNumber: "",
   portrait: heroPortrait,
   socials: [
     { label: "Instagram", href: "https://instagram.com" },
     { label: "Behance", href: "https://behance.net" },
-    { label: "Dribbble", href: "https://dribbble.com" },
+    { label: "Facebook", href: "https://facebook.com" },
     { label: "LinkedIn", href: "https://linkedin.com" },
   ],
   stats: [
@@ -271,33 +271,261 @@ export const projects: Project[] = [
     ],
     liveUrl: "https://hockinfestival.com",
   },
+  {
+    slug: "velvet-lounge",
+    title: "Velvet Lounge",
+    client: "Velvet Hospitality Group",
+    category: "Branding",
+    year: "2024",
+    cover: project1,
+    summary: "Complete brand identity for an upscale cocktail lounge.",
+    brief:
+      "A new cocktail lounge opening in the arts district needed an identity that felt both luxurious and approachable. We crafted a visual language around velvet textures and gold accents.",
+    role: "Brand Identity, Interior Graphics",
+    deliverables: ["Logo system", "Menu design", "Signage", "Social templates"],
+    description:
+      "A full brand identity for an upscale cocktail lounge that balances opulence with warmth. The visual system draws from velvet textures and warm metallics, applied across print and environmental touchpoints.",
+    technologies: ["Adobe Illustrator", "Adobe Photoshop", "Figma"],
+    features: [
+      "Custom logotype with ligature details",
+      "Menu system with seasonal insert capability",
+      "Environmental wayfinding and neon signage",
+      "Instagram story and post templates",
+    ],
+    liveUrl: "https://velvetlounge.bar",
+  },
+  {
+    slug: "nourish-bowl",
+    title: "Nourish Bowl",
+    client: "Nourish Kitchen",
+    category: "Packaging",
+    year: "2025",
+    cover: project2,
+    summary: "Sustainable packaging system for a healthy meal prep brand.",
+    brief:
+      "A meal prep company wanted packaging that reflected their commitment to sustainability. Compostable bowls, soy-based inks, and a earthy colour palette.",
+    role: "Packaging Design, Brand Identity",
+    deliverables: ["Bowl design", "Sleeve labels", "Delivery bag", "Stickers"],
+    description:
+      "Eco-forward packaging for a health-focused meal prep brand. Every material choice reinforces the brand's sustainability promise — from compostable sugarcane bowls to water-based adhesive labels.",
+    technologies: ["Adobe Illustrator", "Adobe InDesign"],
+    features: [
+      "Compostable sugarcane fibre bowls",
+      "Soy-based ink printing on recycled sleeves",
+      "Seasonal flavour label rotation system",
+      "Branded delivery bags with handles",
+    ],
+  },
+  {
+    slug: "solaris-ai",
+    title: "Solaris AI",
+    client: "Solaris Technologies",
+    category: "Web",
+    year: "2025",
+    cover: project3,
+    summary: "Product landing page for an AI-powered analytics platform.",
+    brief:
+      "A B2B SaaS startup launching an AI analytics tool needed a landing page that conveyed technical sophistication without alienating non-technical buyers.",
+    role: "Web Design, Art Direction",
+    deliverables: ["Landing page", "Feature illustrations", "Email templates"],
+    description:
+      "A conversion-optimized landing page for an AI analytics platform. The design balances technical credibility with approachability — clean data visualizations, human-centered copy placement, and a clear upgrade path.",
+    technologies: ["Figma", "React", "Tailwind CSS"],
+    features: [
+      "Interactive demo section with mock data visualizations",
+      "Pricing table with annual/monthly toggle",
+      "Customer testimonial carousel",
+      "Integrated waitlist signup form",
+    ],
+    liveUrl: "https://solaris-ai.com",
+  },
+  {
+    slug: "bloom-botanical",
+    title: "Bloom Botanical",
+    client: "Bloom Gardens",
+    category: "Illustration",
+    year: "2024",
+    cover: project4,
+    summary: "Botanical illustration series for a premium seed catalog.",
+    brief:
+      "A heritage seed company wanted a hand-illustrated catalog that felt like a collector's item. Twenty-four original botanical illustrations in watercolour style.",
+    role: "Illustration, Print Design",
+    deliverables: ["24 botanical plates", "Cover illustration", "Seed packet designs"],
+    description:
+      "A premium seed catalog featuring twenty-four original botanical illustrations. Each plate captures the character of the plant at its peak, rendered in a style that bridges scientific accuracy and decorative art.",
+    technologies: ["Procreate", "Adobe Photoshop", "Adobe InDesign"],
+    features: [
+      "Twenty-four hand-rendered botanical plates",
+      "Collector-grade printing on uncoated stock",
+      "Seed packet designs for retail display",
+      "QR codes linking to growing guides",
+    ],
+  },
+  {
+    slug: "pulsar-fitness",
+    title: "Pulsar Fitness",
+    client: "Pulsar Gym",
+    category: "Branding",
+    year: "2025",
+    cover: project5,
+    summary: "Bold identity system for a high-energy fitness franchise.",
+    brief:
+      "A fitness franchise expanding to ten locations needed a scalable identity system. High contrast, bold typography, and a colour system that works across merch, signage, and digital.",
+    role: "Brand Identity, Environmental Design",
+    deliverables: ["Logo system", "Merch line", "Gym signage", "App UI kit"],
+    description:
+      "A high-energy brand identity for a fitness franchise. The visual system is built for scale — a modular logo, bold type hierarchy, and a colour palette designed to punch through gym environments and digital screens alike.",
+    technologies: ["Adobe Illustrator", "Figma", "After Effects"],
+    features: [
+      "Modular logo system with lockup variations",
+      "Merchandise line including apparel and accessories",
+      "Environmental signage for gym interiors",
+      "Social media content templates",
+    ],
+  },
+  {
+    slug: "artisan-bakery",
+    title: "Artisan Bakery",
+    client: "Flour & Stone",
+    category: "Packaging",
+    year: "2024",
+    cover: project6,
+    summary: "Rustic-modern packaging for a craft bakery chain.",
+    brief:
+      "A craft bakery chain wanted packaging that felt handmade but professional. Kraft paper, stamp-style logos, and windowed boxes to showcase the product.",
+    role: "Packaging, Print Production",
+    deliverables: ["Bread bags", "Cake boxes", "Tissue paper", "Stickers"],
+    description:
+      "Packaging that lets the product speak. Windowed boxes and translucent bags showcase artisan breads and pastries, while stamp-style branding and kraft textures reinforce the handmade ethos.",
+    technologies: ["Adobe Illustrator", "Adobe Photoshop"],
+    features: [
+      "Windowed cake boxes with branded tape",
+      "Kraft bread bags with window panels",
+      "Custom tissue paper with repeating pattern",
+      "Round sticker seals with logo stamp",
+    ],
+  },
+  {
+    slug: "drift-magazine",
+    title: "Drift Magazine",
+    client: "Drift Publishing",
+    category: "Editorial",
+    year: "2025",
+    cover: project7,
+    summary: "Launch issue design for a travel and culture magazine.",
+    brief:
+      "A new independent travel magazine needed a debut issue that would stand out on newsstands. Bold photography, generous white space, and a type system that ages gracefully.",
+    role: "Editorial Design, Art Direction",
+    deliverables: ["Issue 01 layout", "Cover design", "Ad templates", "Style guide"],
+    description:
+      "The debut issue of a travel and culture magazine designed to compete with established titles from day one. Generous white space lets photography breathe, while a custom type system ensures visual consistency across future issues.",
+    technologies: ["Adobe InDesign", "Adobe Photoshop", "Adobe Illustrator"],
+    features: [
+      "Custom typeface pairing for headlines and body",
+      "Modular layout system for features and portfolios",
+      "Cover treatment with embossed title",
+      "Advertiser template kit for consistent ad placement",
+    ],
+  },
+  {
+    slug: "nova-fintech",
+    title: "Nova Fintech",
+    client: "Nova Payments",
+    category: "Web",
+    year: "2024",
+    cover: project8,
+    summary: "Dashboard redesign for a digital payments platform.",
+    brief:
+      "A fintech company needed a dashboard redesign that improved data readability without losing the brand's modern aesthetic. Dark mode, data-dense, accessibility-first.",
+    role: "UI/UX Design, Design System",
+    deliverables: ["Dashboard UI", "Component library", "Dark mode system", "Documentation"],
+    description:
+      "A comprehensive dashboard redesign for a digital payments platform. The new design prioritizes data readability through careful typographic hierarchy, consistent spacing, and a dark mode system that reduces eye strain for power users.",
+    technologies: ["Figma", "React", "TypeScript"],
+    features: [
+      "Dark-mode-first design with WCAG AA contrast",
+      "Reusable component library with 40+ variants",
+      "Real-time transaction visualization",
+      "Responsive layout for tablet and desktop",
+    ],
+  },
+  {
+    slug: "sonic-studios",
+    title: "Sonic Studios",
+    client: "Sonic Records",
+    category: "Motion",
+    year: "2025",
+    cover: project1,
+    summary: "Animated logo reveal and visual identity for a record label.",
+    brief:
+      "A new record label wanted an animated logo reveal for their YouTube channel and social media. Kinetic sound wave animation synced to a custom audio sting.",
+    role: "Motion Design, Sound Design",
+    deliverables: ["Logo animation", "Social templates", "End screen templates"],
+    description:
+      "A kinetic logo reveal for an independent record label. Sound wave visualizations morph into the logotype, synced to a custom audio sting. The animation system extends to social media templates and video end screens.",
+    technologies: ["After Effects", "Cinema 4D", "Premiere Pro"],
+    features: [
+      "Three-second logo reveal with audio sync",
+      "Social media story and post animation templates",
+      "Video end screen with subscribe CTA",
+      "Static logo variations for print and digital",
+    ],
+  },
+  {
+    slug: "terra-homes",
+    title: "Terra Homes",
+    client: "Terra Development",
+    category: "Branding",
+    year: "2024",
+    cover: project3,
+    summary: "Premium real estate brand identity for a luxury developer.",
+    brief:
+      "A luxury property developer needed an identity that communicated exclusivity without pretension. Understated typography, warm neutrals, and a mark inspired by architectural forms.",
+    role: "Brand Identity, Collateral Design",
+    deliverables: ["Logo & mark", "Business cards", "Brochure", "Signage system"],
+    description:
+      "An understated brand identity for a luxury property developer. The visual language draws from architectural forms — clean lines, warm neutrals, and a monogram mark that works embossed on paper and etched into glass.",
+    technologies: ["Adobe Illustrator", "Adobe InDesign", "Figma"],
+    features: [
+      "Architectural monogram mark",
+      "Embossed business cards on cotton stock",
+      "Property brochure with fold-out floor plans",
+      "Construction hoarding and site signage",
+    ],
+    liveUrl: "https://terra-homes.dev",
+  },
 ];
 
 export const process = [
   {
     step: "01",
     title: "Discovery",
-    detail: "We start with a long conversation. Business goals, audience, tone, competitors, constraints. I take a lot of notes.",
+    detail:
+      "We start with a long conversation. Business goals, audience, tone, competitors, constraints. I take a lot of notes.",
   },
   {
     step: "02",
     title: "Research",
-    detail: "Visual audit, market context, typographic research, and a written creative brief you sign off before we sketch.",
+    detail:
+      "Visual audit, market context, typographic research, and a written creative brief you sign off before we sketch.",
   },
   {
     step: "03",
     title: "Design",
-    detail: "Two directions, presented in context — not on white boards. Each direction is a real, defensible point of view.",
+    detail:
+      "Two directions, presented in context — not on white boards. Each direction is a real, defensible point of view.",
   },
   {
     step: "04",
     title: "Revision",
-    detail: "One chosen direction, two rounds of refinement. Every change has a reason and lands us closer to the final work.",
+    detail:
+      "One chosen direction, two rounds of refinement. Every change has a reason and lands us closer to the final work.",
   },
   {
     step: "05",
     title: "Delivery",
-    detail: "Production-ready files, a written guidelines document, and a handoff call with whoever is going to build on it next.",
+    detail:
+      "Production-ready files, a written guidelines document, and a handoff call with whoever is going to build on it next.",
   },
 ];
 
@@ -332,4 +560,12 @@ export const testimonials = [
   },
 ];
 
-export const categories = ["All", "Branding", "Editorial", "Packaging", "Web", "Illustration", "Motion"];
+export const categories = [
+  "All",
+  "Branding",
+  "Editorial",
+  "Packaging",
+  "Web",
+  "Illustration",
+  "Motion",
+];

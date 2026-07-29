@@ -34,7 +34,7 @@ export function Input({
   rows?: number;
 }) {
   const cls =
-    "w-full rounded-xl border border-border-strong bg-background px-4 py-2.5 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-1 focus:ring-primary/40";
+    "w-full rounded-xl border border-border-strong bg-background px-4 py-2.5 text-sm text-foreground outline-none transition-all placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20 focus:shadow-[0_0_0_1px_var(--color-primary)]/10";
 
   if (rows) {
     return (

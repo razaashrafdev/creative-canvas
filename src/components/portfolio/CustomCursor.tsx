@@ -13,7 +13,10 @@ export function CustomCursor() {
     if (!canHover || reduced) return;
     setEnabled(true);
 
-    let mx = 0, my = 0, rx = 0, ry = 0;
+    let mx = 0,
+      my = 0,
+      rx = 0,
+      ry = 0;
     let raf = 0;
 
     const onMove = (e: MouseEvent) => {

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion, useInView } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Hero } from "@/components/portfolio/Hero";
 import { SectionHeader } from "@/components/portfolio/SectionHeader";
 import { ServicesGrid } from "@/components/portfolio/ServicesGrid";
@@ -9,7 +9,7 @@ import { TestimonialSlider } from "@/components/portfolio/TestimonialSlider";
 import { MagneticAnchor } from "@/components/portfolio/MagneticButton";
 import { Marquee } from "@/components/portfolio/Marquee";
 import { Reveal, RevealStagger, revealItem } from "@/components/portfolio/Reveal";
-import { process, projects } from "@/content/portfolio";
+import { process, designer } from "@/content/portfolio";
 import { OrangeBlobs } from "@/components/portfolio/OrangeBlobs";
 
 export const Route = createFileRoute("/")({
@@ -35,7 +35,10 @@ function LandingPage() {
       <section aria-hidden className="border-y border-border/60 bg-surface/60">
         <Marquee>
           {marqueeWords.map((w) => (
-            <span key={w} className="flex items-center gap-16 text-4xl font-medium tracking-tight text-muted-foreground sm:text-5xl">
+            <span
+              key={w}
+              className="flex items-center gap-16 text-4xl font-medium tracking-tight text-muted-foreground sm:text-5xl"
+            >
               {w}
               <span className="h-2 w-2 rounded-full bg-primary" />
             </span>
@@ -57,7 +60,13 @@ function ServicesSection() {
     <section id="services" className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:py-32">
       <SectionHeader
         eyebrow="Services"
-        title={<>Six ways I can help<br />you look like you should.</>}
+        title={
+          <>
+            Six ways I can help
+            <br />
+            you look like you should.
+          </>
+        }
         description="I offer a focused set of services, sized for a solo studio. Every engagement runs through me from first call to final files."
       />
       <ServicesGrid />
@@ -96,7 +105,6 @@ function StepCard({
       variants={revealItem}
       className="relative grid gap-6 rounded-3xl border border-border bg-card/60 p-8 sm:grid-cols-[80px_1fr] sm:p-10 lg:grid-cols-[120px_1fr_1fr] items-start"
     >
-
       <div className="text-6xl font-semibold tracking-tight text-gradient-orange sm:text-7xl">
         {step}
       </div>
@@ -182,10 +190,7 @@ function WorkSection() {
 function TestimonialsSection() {
   return (
     <section id="testimonials" className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:py-32">
-      <SectionHeader
-        eyebrow="Kind Words"
-        title="Trusted by builders."
-      />
+      <SectionHeader eyebrow="Kind Words" title="Trusted by builders." />
       <TestimonialSlider />
     </section>
   );
@@ -196,8 +201,11 @@ function CTASection() {
     <section id="cta" className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:py-32">
       <Reveal>
         <div className="relative overflow-hidden rounded-[2rem] border border-primary/30 bg-gradient-to-br from-primary/20 via-primary/5 to-transparent p-10 sm:p-16">
-          <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-primary/30 blur-3xl" aria-hidden />
-          <div className="relative grid gap-8 md:grid-cols-[1.4fr_1fr] md:items-center">
+          <div
+            className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-primary/30 blur-3xl"
+            aria-hidden
+          />
+          <div className="relative grid gap-8 md:grid-cols-1 md:items-center md:text-center">
             <div>
               <p className="text-xs uppercase tracking-[0.2em] text-primary">Say hello</p>
               <h2 className="mt-4 text-balance text-4xl font-semibold leading-tight tracking-tight sm:text-5xl md:text-6xl">
@@ -205,8 +213,19 @@ function CTASection() {
                 <span className="text-gradient-orange">Let's make it inevitable.</span>
               </h2>
             </div>
-            <div className="flex flex-col gap-3 md:items-end">
-              <MagneticAnchor href="#work" variant="ghost">Browse the work</MagneticAnchor>
+            <div className="flex flex-col gap-3 md:items-center">
+              <MagneticAnchor
+                href={
+                  designer.whatsappNumber
+                    ? `https://wa.me/${designer.whatsappNumber.replace(/[^0-9]/g, "")}`
+                    : "#cta"
+                }
+                variant="primary"
+                target={designer.whatsappNumber ? "_blank" : undefined}
+                rel={designer.whatsappNumber ? "noopener noreferrer" : undefined}
+              >
+                Start a project
+              </MagneticAnchor>
             </div>
           </div>
         </div>

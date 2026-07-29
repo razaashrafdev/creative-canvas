@@ -41,18 +41,19 @@ export function PortfolioGrid({ limit }: { limit?: number }) {
   );
 }
 
+const spans = [
+  "sm:row-span-2",
+  "",
+  "lg:row-span-2",
+  "",
+  "sm:col-span-2 lg:col-span-1",
+  "",
+  "lg:row-span-2",
+  "",
+];
+
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   const navigate = useNavigate();
-  const spans = [
-    "sm:row-span-2",
-    "",
-    "lg:row-span-2",
-    "",
-    "sm:col-span-2 lg:col-span-1",
-    "",
-    "lg:row-span-2",
-    "",
-  ];
   return (
     <motion.article
       layout
@@ -81,14 +82,22 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
           <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-3">
             <div className="min-w-0">
-              <p className="truncate text-xs uppercase tracking-widest text-muted-foreground">{project.client}</p>
-              <h3 className="mt-1 truncate text-2xl font-semibold tracking-tight">{project.title}</h3>
+              <p className="truncate text-xs uppercase tracking-widest text-muted-foreground">
+                {project.client}
+              </p>
+              <h3 className="mt-1 truncate text-2xl font-semibold tracking-tight">
+                {project.title}
+              </h3>
             </div>
             <button
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
-                navigate({ to: "/project/$slug", params: { slug: project.slug } });
+                if (project.liveUrl) {
+                  window.open(project.liveUrl, "_blank", "noreferrer");
+                } else {
+                  navigate({ to: "/project/$slug", params: { slug: project.slug } });
+                }
               }}
               className="cursor-pointer grid h-11 w-11 shrink-0 place-items-center rounded-full border border-border-strong bg-background/60 backdrop-blur transition-all group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground"
             >
