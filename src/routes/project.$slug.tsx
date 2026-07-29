@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowUpRight, ExternalLink, Github } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, ExternalLink, Github, Home } from "lucide-react";
 import { projects } from "@/content/portfolio";
 import { notFound } from "@tanstack/react-router";
 
@@ -11,16 +11,41 @@ export const Route = createFileRoute("/project/$slug")({
   },
   component: ProjectDetailPage,
   notFoundComponent: () => (
-    <div className="flex min-h-screen items-center justify-center">
-      <div className="text-center">
-        <h1 className="text-6xl font-semibold tracking-tight text-gradient-orange">404</h1>
-        <p className="mt-4 text-muted-foreground">Project not found.</p>
-        <Link
-          to="/projects"
-          className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground"
-        >
-          Back to projects
-        </Link>
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background px-4">
+      {/* Decorative blobs */}
+      <div className="pointer-events-none absolute -left-32 top-10 h-[420px] w-[420px] animate-float-slow rounded-full bg-primary/20 blur-[120px]" />
+      <div className="pointer-events-none absolute right-[-8rem] top-40 h-[520px] w-[520px] animate-blob rounded-full bg-accent/15 blur-[140px]" />
+      <div className="pointer-events-none absolute bottom-[-6rem] left-1/3 h-[380px] w-[380px] animate-float-slow rounded-full bg-primary/10 blur-[110px]" />
+
+      <div className="relative z-10 max-w-lg text-center">
+        <h1 className="text-[clamp(6rem,20vw,12rem)] font-semibold leading-none tracking-tight text-gradient-orange">
+          404
+        </h1>
+
+        <div className="mx-auto mt-6 h-px w-24 bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
+        <h2 className="mt-6 text-2xl font-semibold tracking-tight sm:text-3xl">
+          Project not found
+        </h2>
+        <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+          This project doesn't exist — or it was moved to a different shelf.
+        </p>
+
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <Link
+            to="/projects"
+            className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:bg-accent hover:shadow-xl hover:shadow-primary/30"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Back to projects
+          </Link>
+          <Link
+            to="/"
+            className="inline-flex items-center gap-2 rounded-full border border-border-strong px-6 py-3 text-sm font-medium text-muted-foreground transition-all hover:border-primary hover:bg-primary/5 hover:text-foreground"
+          >
+            <Home className="h-4 w-4" />
+            Home
+          </Link>
+        </div>
       </div>
     </div>
   ),
@@ -42,16 +67,14 @@ function ProjectDetailPage() {
       <div className="mt-8 grid gap-10 lg:grid-cols-[1.2fr_1fr]">
         {/* Cover image */}
         <div className="overflow-hidden rounded-3xl border border-border">
-          <img
-            src={project.cover}
-            alt={project.title}
-            className="h-full w-full object-cover"
-          />
+          <img src={project.cover} alt={project.title} className="h-full w-full object-cover" />
         </div>
 
         {/* Info */}
         <div>
-          <p className="text-xs uppercase tracking-widest text-muted-foreground">{project.client}</p>
+          <p className="text-xs uppercase tracking-widest text-muted-foreground">
+            {project.client}
+          </p>
           <h1 className="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">
             {project.title}
           </h1>
@@ -67,9 +90,7 @@ function ProjectDetailPage() {
 
           <p className="mt-6 leading-relaxed text-muted-foreground">{project.summary}</p>
 
-          {project.description && (
-            <p className="mt-4 leading-relaxed">{project.description}</p>
-          )}
+          {project.description && <p className="mt-4 leading-relaxed">{project.description}</p>}
 
           {/* Links */}
           {(project.liveUrl || project.githubUrl) && (
@@ -119,7 +140,9 @@ function ProjectDetailPage() {
 
         {project.technologies && project.technologies.length > 0 && (
           <div className="rounded-3xl border border-border bg-card/60 p-6">
-            <h2 className="text-xs uppercase tracking-widest text-muted-foreground">Technologies</h2>
+            <h2 className="text-xs uppercase tracking-widest text-muted-foreground">
+              Technologies
+            </h2>
             <div className="mt-3 flex flex-wrap gap-2">
               {project.technologies.map((t) => (
                 <span
@@ -151,7 +174,9 @@ function ProjectDetailPage() {
 
         {project.deliverables && project.deliverables.length > 0 && (
           <div className="rounded-3xl border border-border bg-card/60 p-6">
-            <h2 className="text-xs uppercase tracking-widest text-muted-foreground">Deliverables</h2>
+            <h2 className="text-xs uppercase tracking-widest text-muted-foreground">
+              Deliverables
+            </h2>
             <ul className="mt-3 space-y-2">
               {project.deliverables.map((d) => (
                 <li key={d} className="flex items-start gap-2 text-sm">

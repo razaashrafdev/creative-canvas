@@ -1,11 +1,19 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowDown, Award, Sparkle } from "lucide-react";
+import { ArrowDown, Sparkle } from "lucide-react";
 import { designer } from "@/content/portfolio";
 import { MagneticAnchor } from "./MagneticButton";
 import { OrangeBlobs, GridBackdrop } from "./OrangeBlobs";
 import { AnimatedNumber } from "./AnimatedNumber";
+import avatar1 from "@/assets/avatar-1.jpg";
+import avatar2 from "@/assets/avatar-2.jpg";
+import avatar3 from "@/assets/avatar-3.jpg";
+import avatar4 from "@/assets/avatar-4.jpg";
+
+const portraits = [avatar1, avatar2, avatar3, avatar4];
 
 export function Hero() {
+  const [portrait] = useState(() => portraits[Math.floor(Math.random() * portraits.length)]);
   return (
     <section id="hero" className="relative isolate overflow-hidden pt-28 md:pt-32">
       <OrangeBlobs />
@@ -19,18 +27,18 @@ export function Hero() {
             transition={{ duration: 0.6 }}
             className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-surface/60 px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-muted-foreground backdrop-blur"
           >
-            <Sparkle className="h-3 w-3 text-primary" /> Available Q1 · {designer.location.split("—")[0].trim()}
+            <Sparkle className="h-3 w-3 text-primary" /> {designer.location.split("—")[1]?.trim()}
           </motion.span>
 
           <motion.h1
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-6 text-balance text-[clamp(3rem,10vw,8rem)] font-semibold leading-[0.92] tracking-[-0.04em]"
+            className="mt-6 text-balance text-[clamp(3rem,10vw,8rem)] font-semibold leading-[0.92] tracking-[-0.04em] md:text-[clamp(3rem,7vw,6rem)]"
           >
             Design that
             <br />
-            <span className="text-gradient-orange">feels inevitable.</span>
+            <span className="text-gradient-orange">feels inevitable</span>
           </motion.h1>
 
           <motion.p
@@ -39,9 +47,9 @@ export function Hero() {
             transition={{ duration: 0.7, delay: 0.15 }}
             className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg"
           >
-            I'm {designer.name.split(" ")[0]} — a graphic designer building brand
-            identities, editorial systems, and packaging for founders and creative
-            teams. Nine years in practice, one designer, no handoffs.
+            I'm {designer.name.split(" ")[0]} a graphic designer building brand identities,
+            editorial systems, and packaging for founders and creative teams. Nine years in
+            practice, one designer, no handoffs.
           </motion.p>
 
           <motion.div
@@ -50,8 +58,21 @@ export function Hero() {
             transition={{ duration: 0.7, delay: 0.3 }}
             className="mt-8 flex flex-wrap items-center gap-3"
           >
-            <MagneticAnchor href="#work" variant="primary">See selected work</MagneticAnchor>
-            <MagneticAnchor href="#cta" variant="ghost">Start a project</MagneticAnchor>
+            <MagneticAnchor href="#work" variant="primary">
+              See selected work
+            </MagneticAnchor>
+            <MagneticAnchor
+              href={
+                designer.whatsappNumber
+                  ? `https://wa.me/${designer.whatsappNumber.replace(/[^0-9]/g, "")}`
+                  : "#cta"
+              }
+              variant="ghost"
+              target={designer.whatsappNumber ? "_blank" : undefined}
+              rel={designer.whatsappNumber ? "noopener noreferrer" : undefined}
+            >
+              Start a project
+            </MagneticAnchor>
           </motion.div>
 
           <div className="mt-14 grid grid-cols-2 gap-6 border-t border-border/60 pt-8 sm:grid-cols-4">
@@ -79,52 +100,19 @@ export function Hero() {
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
           className="relative mx-auto w-full max-w-md lg:max-w-none"
         >
-          <div className="absolute -inset-6 rounded-[3rem] bg-gradient-to-br from-primary/40 via-primary/10 to-transparent blur-2xl" aria-hidden />
+          <div
+            className="absolute -inset-6 rounded-[3rem] bg-gradient-to-br from-primary/40 via-primary/10 to-transparent blur-2xl"
+            aria-hidden
+          />
           <div className="relative overflow-hidden rounded-[2rem] border border-border-strong bg-surface">
             <img
-              src={designer.portrait}
+              src={portrait}
               alt={`Portrait of ${designer.name}`}
               width={1024}
               height={1280}
               className="h-full w-full object-cover"
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent" />
-
-            <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full border border-border-strong bg-background/60 px-3 py-1.5 text-[11px] uppercase tracking-widest backdrop-blur">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" /> On the desk now
-            </div>
-
-            <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2 rounded-2xl border border-border-strong bg-background/70 p-3 backdrop-blur-md">
-              <div className="flex items-center gap-3">
-                <div className="grid h-10 w-10 place-items-center rounded-full bg-primary/15 text-primary">
-                  <Award className="h-5 w-5" />
-                </div>
-                <div className="min-w-0">
-                  <p className="truncate text-sm font-medium">14× awarded</p>
-                  <p className="truncate text-xs text-muted-foreground">TDC · D&AD · Brand New</p>
-                </div>
-              </div>
-              <div className="hidden sm:flex flex-col items-end">
-                <p className="text-xs text-muted-foreground">Est.</p>
-                <p className="text-sm font-semibold">2016</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-6 flex items-center gap-3">
-            {designer.socials.slice(0, 4).map((s) => (
-              <MagneticAnchor
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noreferrer"
-                variant="ghost"
-                withArrow={false}
-                className="!px-4 !py-2 text-xs"
-              >
-                {s.label}
-              </MagneticAnchor>
-            ))}
           </div>
         </motion.div>
       </div>

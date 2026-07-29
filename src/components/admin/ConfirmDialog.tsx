@@ -28,7 +28,7 @@ export function ConfirmDialog({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full border border-border-strong px-5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:border-primary hover:text-foreground"
+            className="rounded-full border border-border-strong px-5 py-2 text-sm font-medium text-muted-foreground transition-all hover:border-primary hover:bg-primary/5 hover:text-foreground"
           >
             Cancel
           </button>
@@ -38,10 +38,10 @@ export function ConfirmDialog({
               onConfirm();
               onClose();
             }}
-            className={`rounded-full px-5 py-2 text-sm font-medium transition-colors ${
+            className={`rounded-full px-5 py-2 text-sm font-medium transition-all ${
               destructive
-                ? "bg-destructive text-destructive-foreground hover:opacity-90"
-                : "bg-primary text-primary-foreground hover:bg-accent"
+                ? "bg-destructive text-destructive-foreground hover:bg-destructive/90 hover:shadow-lg hover:shadow-destructive/20"
+                : "bg-primary text-primary-foreground hover:bg-accent hover:shadow-lg hover:shadow-primary/20"
             }`}
           >
             {confirmLabel}
@@ -50,7 +50,7 @@ export function ConfirmDialog({
       }
     >
       <div className="flex items-start gap-4">
-        <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-destructive/15 text-destructive">
+        <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-destructive/15 text-destructive">
           <AlertTriangle className="h-5 w-5" />
         </div>
         <div>

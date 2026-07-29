@@ -27,7 +27,9 @@ export function ServicesGrid() {
               </span>
             </div>
             <h3 className="relative mt-8 text-2xl font-semibold tracking-tight">{s.title}</h3>
-            <p className="relative mt-3 text-sm leading-relaxed text-muted-foreground">{s.description}</p>
+            <p className="relative mt-3 text-sm leading-relaxed text-muted-foreground">
+              {s.description}
+            </p>
           </motion.article>
         );
       })}

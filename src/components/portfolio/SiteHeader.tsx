@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { MagneticAnchor } from "./MagneticButton";
+import { designer } from "@/content/portfolio";
 
 const nav = [
   { id: "hero", label: "Home" },
@@ -14,7 +15,11 @@ const nav = [
 
 function scrollTo(id: string) {
   const el = document.getElementById(id);
-  if (el) el.scrollIntoView({ behavior: "smooth" });
+  if (el) {
+    el.scrollIntoView({ behavior: "smooth" });
+  } else {
+    window.location.href = `/#${id}`;
+  }
 }
 
 export function SiteHeader() {
@@ -60,7 +65,9 @@ export function SiteHeader() {
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             className="flex min-w-0 cursor-pointer items-center gap-2 text-base font-semibold tracking-tight"
           >
-            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground text-sm font-bold">S</span>
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground text-sm font-bold">
+              S
+            </span>
             <span className="truncate">Shumaila Parveen</span>
           </button>
 
@@ -79,7 +86,9 @@ export function SiteHeader() {
                         transition={{ type: "spring", stiffness: 380, damping: 32 }}
                       />
                     )}
-                    <span className={`relative z-10 ${active === item.id ? "text-foreground" : ""}`}>
+                    <span
+                      className={`relative z-10 ${active === item.id ? "text-foreground" : ""}`}
+                    >
                       {item.label}
                     </span>
                   </button>
@@ -90,7 +99,17 @@ export function SiteHeader() {
 
           <div className="flex items-center justify-end gap-2">
             <div className="hidden md:block">
-              <MagneticAnchor href="#cta" variant="primary" className="!py-2 !px-5 text-xs">
+              <MagneticAnchor
+                href={
+                  designer.whatsappNumber
+                    ? `https://wa.me/${designer.whatsappNumber.replace(/[^0-9]/g, "")}`
+                    : "#cta"
+                }
+                variant="primary"
+                className="!py-2 !px-5 text-xs"
+                target={designer.whatsappNumber ? "_blank" : undefined}
+                rel={designer.whatsappNumber ? "noopener noreferrer" : undefined}
+              >
                 Let's talk
               </MagneticAnchor>
             </div>
@@ -121,8 +140,7 @@ export function SiteHeader() {
               transition={{ type: "spring", stiffness: 200, damping: 28 }}
               className="absolute inset-0 flex flex-col bg-background"
             >
-              <div className="flex items-center justify-between px-4 py-4">
-                <span className="text-base font-semibold">Menu</span>
+              <div className="flex items-center justify-end px-4 py-4">
                 <button
                   type="button"
                   aria-label="Close menu"
@@ -151,7 +169,18 @@ export function SiteHeader() {
                   ))}
                 </ul>
                 <div className="mt-10">
-                  <MagneticAnchor href="#cta" variant="primary">Start a project</MagneticAnchor>
+                  <MagneticAnchor
+                    href={
+                      designer.whatsappNumber
+                        ? `https://wa.me/${designer.whatsappNumber.replace(/[^0-9]/g, "")}`
+                        : "#cta"
+                    }
+                    variant="primary"
+                    target={designer.whatsappNumber ? "_blank" : undefined}
+                    rel={designer.whatsappNumber ? "noopener noreferrer" : undefined}
+                  >
+                    Start a project
+                  </MagneticAnchor>
                 </div>
               </nav>
             </motion.div>
