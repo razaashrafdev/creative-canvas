@@ -24,7 +24,7 @@ export function Hero() {
           <motion.span
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.35 }}
             className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-surface/60 px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-muted-foreground backdrop-blur"
           >
             <Sparkle className="h-3 w-3 text-primary" /> {designer.location.split("—")[1]?.trim()}
@@ -33,7 +33,7 @@ export function Hero() {
           <motion.h1
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             className="mt-6 text-balance text-[clamp(3rem,10vw,8rem)] font-semibold leading-[0.92] tracking-[-0.04em] md:text-[clamp(3rem,7vw,6rem)]"
           >
             Design that
@@ -44,7 +44,7 @@ export function Hero() {
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.15 }}
+            transition={{ duration: 0.4, delay: 0.08 }}
             className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg"
           >
             I'm {designer.name.split(" ")[0]} a graphic designer building brand identities,
@@ -55,7 +55,7 @@ export function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.3 }}
+            transition={{ duration: 0.4, delay: 0.15 }}
             className="mt-8 flex flex-wrap items-center gap-3"
           >
             <MagneticAnchor href="#work" variant="primary">
@@ -81,7 +81,7 @@ export function Hero() {
                 key={s.label}
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.45 + i * 0.08 }}
+                transition={{ duration: 0.4, delay: 0.2 + i * 0.04 }}
               >
                 <div className="text-3xl font-semibold tracking-tight sm:text-4xl">
                   <AnimatedNumber value={s.value} suffix={s.suffix} />
@@ -97,7 +97,7 @@ export function Hero() {
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="relative mx-auto w-full max-w-md lg:max-w-none"
         >
           <div
