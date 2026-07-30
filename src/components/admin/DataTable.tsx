@@ -17,6 +17,7 @@ export function DataTable<T extends { id?: string | number }>({
   onEdit,
   onDelete,
   emptyMessage = "No items found.",
+  hideQuickDelete = false,
 }: {
   columns: Column<T>[];
   data: T[];
@@ -24,6 +25,7 @@ export function DataTable<T extends { id?: string | number }>({
   onEdit?: (item: T) => void;
   onDelete?: (item: T) => void;
   emptyMessage?: string;
+  hideQuickDelete?: boolean;
 }) {
   if (data.length === 0) {
     return (
@@ -79,7 +81,7 @@ export function DataTable<T extends { id?: string | number }>({
                 {(onView || onEdit || onDelete) && (
                   <td className="px-5 py-4">
                     <div className="flex items-center justify-end gap-2">
-                      {onDelete && (
+                      {onDelete && !hideQuickDelete && (
                         <button
                           type="button"
                           onClick={() => onDelete(item)}

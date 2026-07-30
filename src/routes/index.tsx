@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion, useInView } from "framer-motion";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Hero } from "@/components/portfolio/Hero";
 import { SectionHeader } from "@/components/portfolio/SectionHeader";
 import { ServicesGrid } from "@/components/portfolio/ServicesGrid";

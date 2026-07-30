@@ -872,6 +872,7 @@ function AdminPage() {
           onView={(item) => setViewServiceTarget(item.id)}
           onEdit={(item) => openEditService(item.id)}
           onDelete={(item) => setDeleteServiceTarget(item.id)}
+          hideQuickDelete
           emptyMessage="No services yet. Add your first service above."
         />
       </div>
@@ -945,6 +946,7 @@ function AdminPage() {
             onView={(item) => setViewProjectTarget(item.id)}
             onEdit={(item) => openEditProject(item.id)}
             onDelete={(item) => setDeleteProjectTarget(item.id)}
+            hideQuickDelete
             emptyMessage="No projects yet. Add your first project above."
           />
         </div>
@@ -959,6 +961,7 @@ function AdminPage() {
             onView={(item) => setViewProjectTarget(item.id)}
             onEdit={(item) => openEditProject(item.id)}
             onDelete={(item) => setDeleteProjectTarget(item.id)}
+            hideQuickDelete
             emptyMessage="No projects yet. Add your first project above."
           />
         </div>
@@ -1041,6 +1044,7 @@ function AdminPage() {
           onView={(item) => setViewTestimonialTarget(item.id)}
           onEdit={(item) => openEditTestimonial(item.id)}
           onDelete={(item) => setDeleteTestimonialTarget(item.id)}
+          hideQuickDelete
           emptyMessage="No testimonials yet."
         />
       </div>
