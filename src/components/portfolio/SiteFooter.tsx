@@ -1,17 +1,18 @@
-import { ArrowUp } from "lucide-react";
-import { designer } from "@/content/portfolio";
+import { useSettings } from "@/hooks/useSettings";
 
 export function SiteFooter() {
+  const { designer } = useSettings();
+
   return (
-    <footer className="relative mt-32 border-t border-border/60 bg-surface">
+    <footer className="relative mt-16 border-t border-border/60 bg-surface">
       <div className="pointer-events-none absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
 
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
+      <div className="mx-auto max-w-7xl px-4 pt-16 pb-8 sm:px-6 lg:pt-24 lg:pb-10">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <p className="text-xs font-medium uppercase tracking-[0.2em] text-primary">Studio</p>
             <p className="mt-4 text-balance text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
-              Have a project in mind? <span className="text-gradient-orange">Let's build it.</span>
+              Have a project in mind? <span className="text-gradient-orange">Let&apos;s build it.</span>
             </p>
             <p className="mt-4 max-w-md text-sm text-muted-foreground">
               Available for a small number of new engagements each quarter. Reply within 24 hours.
@@ -78,17 +79,10 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col-reverse items-start justify-between gap-6 border-t border-border/60 pt-8 md:flex-row md:items-center">
+        <div className="mt-16 border-t border-border/60 pt-8">
           <p className="text-xs text-muted-foreground">
             © {new Date().getFullYear()} {designer.name}. All rights reserved.
           </p>
-          <button
-            type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="inline-flex items-center gap-2 rounded-full border border-border-strong px-4 py-2 text-xs uppercase tracking-widest hover:border-primary hover:text-primary"
-          >
-            <ArrowUp className="h-3.5 w-3.5" /> Back to top
-          </button>
         </div>
       </div>
     </footer>

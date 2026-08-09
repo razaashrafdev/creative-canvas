@@ -2,14 +2,31 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { categories, projects, type Project } from "@/content/portfolio";
+import { useProjects, type Project } from "@/hooks/useProjects";
+import { useServices } from "@/hooks/useServices";
 
 export function PortfolioGrid({ limit }: { limit?: number }) {
+  const { projects, loading } = useProjects();
+  const { services } = useServices();
   const [active, setActive] = useState<string>("All");
+
+  const categories = useMemo(() => {
+    const serviceNames = services.map((s) => s.title);
+    return ["All", ...serviceNames];
+  }, [services]);
+
   const list = useMemo(() => {
     const filtered = active === "All" ? projects : projects.filter((p) => p.category === active);
     return limit ? filtered.slice(0, limit) : filtered;
-  }, [active, limit]);
+  }, [active, limit, projects]);
+
+  if (loading) {
+    return (
+      <div className="mt-12 flex justify-center py-20">
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+      </div>
+    );
+  }
 
   return (
     <div className="mt-12">
@@ -93,8 +110,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
-                if (project.liveUrl) {
-                  window.open(project.liveUrl, "_blank", "noreferrer");
+                if (project.live_url) {
+                  window.open(project.live_url, "_blank", "noreferrer");
                 } else {
                   navigate({ to: "/project/$slug", params: { slug: project.slug } });
                 }
