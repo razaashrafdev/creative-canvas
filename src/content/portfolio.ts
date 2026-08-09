@@ -40,33 +40,21 @@ export const designer = {
 export const services = [
   {
     icon: "PenTool",
-    title: "Brand Identity",
-    description: "Logos, marks, and full identity systems built to last a decade, not a season.",
-  },
-  {
-    icon: "BookOpen",
-    title: "Editorial & Print",
-    description: "Magazines, catalogs, and long-form print with typography that carries weight.",
-  },
-  {
-    icon: "Package",
-    title: "Packaging",
-    description: "Physical goods that behave beautifully on a shelf and beautifully in the hand.",
+    title: "Graphic Designing",
+    description:
+      "Logos, brand identities, print, packaging, and editorial design crafted to last a decade, not a season.",
   },
   {
     icon: "MonitorSmartphone",
-    title: "Digital & Web",
-    description: "Marketing sites and product surfaces designed with the same care as the brand.",
+    title: "Web/App Development",
+    description:
+      "Custom websites, landing pages, and apps built with performance, polish, and a point of view.",
   },
   {
-    icon: "Palette",
-    title: "Art Direction",
-    description: "Campaigns, photography direction, and creative leadership for launches.",
-  },
-  {
-    icon: "Sparkles",
-    title: "Motion & Type",
-    description: "Kinetic typography, title sequences, and identity-in-motion for launch reels.",
+    icon: "Megaphone",
+    title: "Social Media Marketing",
+    description:
+      "Content systems, templates, and campaigns that keep your brand loud, consistent, and on-brand online.",
   },
 ];
 
@@ -93,7 +81,7 @@ export const projects: Project[] = [
     slug: "coastal-list",
     title: "Coastal List",
     client: "Coastal List Realty",
-    category: "Branding",
+    category: "Graphic Designing",
     year: "2025",
     cover: project1,
     summary: "Identity system for a modern coastal real estate brokerage.",
@@ -116,7 +104,7 @@ export const projects: Project[] = [
     slug: "loague-quarterly",
     title: "Loague Quarterly",
     client: "Loague Press",
-    category: "Editorial",
+    category: "Graphic Designing",
     year: "2024",
     cover: project2,
     summary: "Editorial redesign for an independent culture quarterly.",
@@ -138,7 +126,7 @@ export const projects: Project[] = [
     slug: "ember-coffee",
     title: "Ember Coffee",
     client: "Ember Roasters",
-    category: "Packaging",
+    category: "Graphic Designing",
     year: "2025",
     cover: project3,
     summary: "Matte-black packaging with copper foil for a small-batch roaster.",
@@ -161,7 +149,7 @@ export const projects: Project[] = [
     slug: "electrify-web",
     title: "Electrify",
     client: "Electrify Technologies",
-    category: "Web",
+    category: "Web/App Development",
     year: "2024",
     cover: project4,
     summary: "Marketing site for a hardware startup, dark-mode by default.",
@@ -185,7 +173,7 @@ export const projects: Project[] = [
     slug: "moderna-prints",
     title: "Moderna Prints",
     client: "Moderna Gallery",
-    category: "Illustration",
+    category: "Graphic Designing",
     year: "2023",
     cover: project5,
     summary: "A limited run of risograph prints for a modernist show.",
@@ -207,7 +195,7 @@ export const projects: Project[] = [
     slug: "aruoft-titles",
     title: "Aruoft — Title Sequence",
     client: "Aruoft Studios",
-    category: "Motion",
+    category: "Graphic Designing",
     year: "2025",
     cover: project6,
     summary: "Kinetic type sequence for a feature documentary.",
@@ -229,7 +217,7 @@ export const projects: Project[] = [
     slug: "faneau-fragrance",
     title: "Faneau",
     client: "Maison Faneau",
-    category: "Packaging",
+    category: "Graphic Designing",
     year: "2024",
     cover: project7,
     summary: "Fragrance identity and bottle design for a niche perfumer.",
@@ -252,7 +240,7 @@ export const projects: Project[] = [
     slug: "hockin-festival",
     title: "Hockin Festival",
     client: "Hockin Music Festival",
-    category: "Branding",
+    category: "Graphic Designing",
     year: "2024",
     cover: project8,
     summary: "Poster series for a two-day independent music festival.",
@@ -532,30 +520,23 @@ export const process = [
 export const testimonials = [
   {
     quote:
-      "Shumaila Parveen produced work that made us look like we had a design team ten times our size. Every asset was thought through, every detail defensible.",
+      "Shumaila crafted our identity from the logo to the stationery — every asset looked like we had a design team ten times our size. Nothing needed re-explaining, nothing needed redoing.",
     name: "Priya Menon",
     role: "Founder, Coastal List",
     avatar: avatar1,
   },
   {
     quote:
-      "Rare to find a designer who cares about the business as much as the craft. Our identity has held up beautifully as we've scaled.",
+      "Our marketing site was built fast, shipped on time, and actually converts. Design and development felt like one team — polished, technical, and genuinely easy to work with.",
     name: "Marcus Weiss",
     role: "CEO, Electrify",
     avatar: avatar2,
   },
   {
     quote:
-      "The magazine redesign added years to our brand. Readers noticed the paper before they noticed the words — that's the highest praise.",
-    name: "Naomi Sato",
-    role: "Editor, Loague Quarterly",
-    avatar: avatar3,
-  },
-  {
-    quote:
-      "Calm, opinionated, on time. The three things I want in a collaborator. Our packaging still outperforms every competitor on shelf.",
-    name: "David Okafor",
-    role: "Founder, Ember Roasters",
+      "Our social presence went from quiet to loud. The content system keeps us consistent every single week, and the engagement numbers prove it.",
+    name: "Sofia Rana",
+    role: "Marketing Lead, Velvet Lounge",
     avatar: avatar4,
   },
 ];

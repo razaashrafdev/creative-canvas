@@ -16,6 +16,7 @@ import { SiteFooter } from "@/components/portfolio/SiteFooter";
 import { ScrollProgress } from "@/components/portfolio/ScrollProgress";
 import { SmoothScroll } from "@/components/portfolio/SmoothScroll";
 import { CustomCursor } from "@/components/portfolio/CustomCursor";
+import { BackToTop } from "@/components/portfolio/BackToTop";
 
 function NotFoundComponent() {
   return (
@@ -113,20 +114,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Shumaila Parveen — Independent Graphic Designer" },
+      { title: "Shumaila Parveen — Creative Studio" },
       {
         name: "description",
         content:
-          "Independent graphic designer building brand identities, editorial systems, and packaging.",
+          "Graphic design, web & app development, and social media marketing for founders and creative teams.",
       },
       { name: "author", content: "Shumaila Parveen" },
       { name: "theme-color", content: "#050505" },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Shumaila Parveen — Studio" },
-      { property: "og:title", content: "Shumaila Parveen — Independent Graphic Designer" },
+      { property: "og:title", content: "Shumaila Parveen — Creative Studio" },
       {
         property: "og:description",
-        content: "Brand identity, editorial, and packaging design for founders and creative teams.",
+        content:
+          "Graphic design, web & app development, and social media marketing for founders and creative teams.",
       },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@shumaila" },
@@ -166,8 +168,9 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
   const isAdmin = router.state.location.pathname.startsWith("/admin");
+  const isLogin = router.state.location.pathname.startsWith("/login");
 
-  if (isAdmin) {
+  if (isAdmin || isLogin) {
     return (
       <QueryClientProvider client={queryClient}>
         <Outlet />
@@ -177,14 +180,17 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <SmoothScroll />
-      <ScrollProgress />
-      <CustomCursor />
-      <SiteHeader />
-      <main className="relative">
-        <Outlet />
-      </main>
-      <SiteFooter />
+      <div className="hide-cursor">
+        <SmoothScroll />
+        <ScrollProgress />
+        <CustomCursor />
+        <SiteHeader />
+        <main className="relative">
+          <Outlet />
+        </main>
+        <SiteFooter />
+        <BackToTop />
+      </div>
     </QueryClientProvider>
   );
 }

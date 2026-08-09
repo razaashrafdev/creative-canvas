@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { MagneticAnchor } from "./MagneticButton";
-import { designer } from "@/content/portfolio";
+import { useSettings } from "@/hooks/useSettings";
 
 const nav = [
   { id: "hero", label: "Home" },
@@ -23,6 +23,7 @@ function scrollTo(id: string) {
 }
 
 export function SiteHeader() {
+  const { designer } = useSettings();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
@@ -68,7 +69,7 @@ export function SiteHeader() {
             <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground text-sm font-bold">
               S
             </span>
-            <span className="truncate">Shumaila Parveen</span>
+            <span className="truncate">{designer.name}</span>
           </button>
 
           <nav className="hidden md:block">
@@ -110,7 +111,7 @@ export function SiteHeader() {
                 target={designer.whatsappNumber ? "_blank" : undefined}
                 rel={designer.whatsappNumber ? "noopener noreferrer" : undefined}
               >
-                Let's talk
+                Let&apos;s talk
               </MagneticAnchor>
             </div>
             <button

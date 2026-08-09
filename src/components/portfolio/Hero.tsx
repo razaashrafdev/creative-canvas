@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowDown, Sparkle } from "lucide-react";
-import { designer } from "@/content/portfolio";
+import { ArrowDown, Sparkle, Loader2 } from "lucide-react";
+import { useSettings } from "@/hooks/useSettings";
 import { MagneticAnchor } from "./MagneticButton";
 import { OrangeBlobs, GridBackdrop } from "./OrangeBlobs";
 import { AnimatedNumber } from "./AnimatedNumber";
@@ -13,7 +13,21 @@ import avatar4 from "@/assets/avatar-4.jpg";
 const portraits = [avatar1, avatar2, avatar3, avatar4];
 
 export function Hero() {
+  const { designer, loading } = useSettings();
   const [portrait] = useState(() => portraits[Math.floor(Math.random() * portraits.length)]);
+
+  if (loading) {
+    return (
+      <section id="hero" className="relative isolate overflow-hidden pt-28 md:pt-32">
+        <div className="flex min-h-[60vh] items-center justify-center">
+          <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        </div>
+      </section>
+    );
+  }
+
+  const displayPortrait = designer.portrait || portrait;
+
   return (
     <section id="hero" className="relative isolate overflow-hidden pt-28 md:pt-32">
       <OrangeBlobs />
@@ -47,9 +61,9 @@ export function Hero() {
             transition={{ duration: 0.4, delay: 0.08 }}
             className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg"
           >
-            I'm {designer.name.split(" ")[0]} a graphic designer building brand identities,
-            editorial systems, and packaging for founders and creative teams. Nine years in
-            practice, one designer, no handoffs.
+            I&apos;m {designer.name.split(" ")[0]} — graphic designing, web & app
+            development, and social media marketing for founders and
+            creative teams. Nine years in practice, no handoffs.
           </motion.p>
 
           <motion.div
@@ -106,7 +120,7 @@ export function Hero() {
           />
           <div className="relative overflow-hidden rounded-[2rem] border border-border-strong bg-surface">
             <img
-              src={portrait}
+              src={displayPortrait}
               alt={`Portrait of ${designer.name}`}
               width={1024}
               height={1280}

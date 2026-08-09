@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import { useState, useCallback } from "react";
 import {
   Briefcase,
@@ -20,15 +20,26 @@ import {
   Trash2,
   CheckCircle,
   X,
+  Loader2,
 } from "lucide-react";
 import { SidePanel } from "@/components/admin/SidePanel";
 import { ConfirmDialog } from "@/components/admin/ConfirmDialog";
 import { DataTable, type Column } from "@/components/admin/DataTable";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { FormField, Input } from "@/components/admin/FormField";
-import { services, projects, testimonials, designer, type Project } from "@/content/portfolio";
+import { useProjects, type Project } from "@/hooks/useProjects";
+import { useServices, type Service } from "@/hooks/useServices";
+import { useTestimonials, type Testimonial } from "@/hooks/useTestimonials";
+import { useSettings } from "@/hooks/useSettings";
+import { useUpload } from "@/hooks/useUpload";
 
 export const Route = createFileRoute("/admin")({
+  beforeLoad: () => {
+    const admin = localStorage.getItem("admin");
+    if (!admin) {
+      throw redirect({ to: "/login" });
+    }
+  },
   component: AdminPage,
 });
 
@@ -46,24 +57,45 @@ const nav: { id: Tab; label: string; icon: React.ReactNode }[] = [
 /* ─── Toast types ─── */
 type Toast = { id: number; message: string };
 
-/* ─── Mock state for CRUD modals ─── */
+/* ─── Form types ─── */
 type ServiceForm = { title: string; description: string; icon: string };
 type ProjectForm = {
+  slug: string;
   title: string;
   client: string;
   category: string;
   year: string;
   summary: string;
-  liveUrl: string;
+  brief: string;
+  role: string;
+  deliverables: string;
+  description: string;
+  technologies: string;
+  features: string;
+  live_url: string;
+  github_url: string;
   cover: string;
+  coverPublicId: string;
 };
-type TestimonialForm = { quote: string; name: string; role: string; avatar: string };
+type TestimonialForm = { quote: string; name: string; role: string; avatar: string; avatarPublicId: string };
 
 function AdminPage() {
   const [tab, setTab] = useState<Tab>("services");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  const [whatsappNumber, setWhatsappNumber] = useState(designer.whatsappNumber);
+
+  /* ── Upload hook ── */
+  const { uploadImage, deleteImage, uploading: uploadLoading } = useUpload();
+
+  /* ── Settings from API ── */
+  const { designer: designerData, loading: settingsLoading, updateSettings } = useSettings();
+  const [whatsappNumber, setWhatsappNumber] = useState(designerData.whatsappNumber);
+
+  /* ── Services from API ── */
+  const { services: servicesList, loading: servicesLoading, addService, updateService, deleteService } = useServices();
+
+  /* ── Projects from API ── */
+  const { projects: projectsList, loading: projectsLoading, addProject, updateProject, deleteProject, refetch: refetchProjects } = useProjects();
 
   /* ── Toast state ── */
   const [toasts, setToasts] = useState<Toast[]>([]);
@@ -77,11 +109,10 @@ function AdminPage() {
   }, []);
 
   /* ── Service state ── */
-  const [servicesList, setServicesList] = useState([...services]);
   const [serviceModal, setServiceModal] = useState(false);
-  const [editingService, setEditingService] = useState<number | null>(null);
-  const [deleteServiceTarget, setDeleteServiceTarget] = useState<number | null>(null);
-  const [viewServiceTarget, setViewServiceTarget] = useState<number | null>(null);
+  const [editingService, setEditingService] = useState<Service | null>(null);
+  const [deleteServiceTarget, setDeleteServiceTarget] = useState<Service | null>(null);
+  const [viewServiceTarget, setViewServiceTarget] = useState<Service | null>(null);
   const [serviceForm, setServiceForm] = useState<ServiceForm>({
     title: "",
     description: "",
@@ -89,32 +120,41 @@ function AdminPage() {
   });
 
   /* ── Project state ── */
-  const [projectsList, setProjectsList] = useState([...projects]);
   const [projectModal, setProjectModal] = useState(false);
-  const [editingProject, setEditingProject] = useState<number | null>(null);
-  const [deleteProjectTarget, setDeleteProjectTarget] = useState<number | null>(null);
-  const [viewProjectTarget, setViewProjectTarget] = useState<number | null>(null);
+  const [editingProject, setEditingProject] = useState<Project | null>(null);
+  const [deleteProjectTarget, setDeleteProjectTarget] = useState<Project | null>(null);
+  const [viewProjectTarget, setViewProjectTarget] = useState<Project | null>(null);
   const [projectForm, setProjectForm] = useState<ProjectForm>({
+    slug: "",
     title: "",
     client: "",
-    category: "Branding",
-    year: "2025",
+    category: "Graphic Designing",
+    year: new Date().getFullYear().toString(),
     summary: "",
-    liveUrl: "",
+    brief: "",
+    role: "",
+    deliverables: "",
+    description: "",
+    technologies: "",
+    features: "",
+    live_url: "",
+    github_url: "",
     cover: "",
+    coverPublicId: "",
   });
 
-  /* ── Testimonial state ── */
-  const [testimonialsList, setTestimonialsList] = useState([...testimonials]);
+  /* ── Testimonials from API ── */
+  const { testimonials: testimonialsList, loading: testimonialsLoading, addTestimonial, updateTestimonial, deleteTestimonial } = useTestimonials();
   const [testimonialModal, setTestimonialModal] = useState(false);
-  const [editingTestimonial, setEditingTestimonial] = useState<number | null>(null);
-  const [deleteTestimonialTarget, setDeleteTestimonialTarget] = useState<number | null>(null);
-  const [viewTestimonialTarget, setViewTestimonialTarget] = useState<number | null>(null);
+  const [editingTestimonial, setEditingTestimonial] = useState<Testimonial | null>(null);
+  const [deleteTestimonialTarget, setDeleteTestimonialTarget] = useState<Testimonial | null>(null);
+  const [viewTestimonialTarget, setViewTestimonialTarget] = useState<Testimonial | null>(null);
   const [testimonialForm, setTestimonialForm] = useState<TestimonialForm>({
     quote: "",
     name: "",
     role: "",
     avatar: "",
+    avatarPublicId: "",
   });
 
   /* ── Helpers ── */
@@ -124,109 +164,185 @@ function AdminPage() {
   }
   function resetProjectForm() {
     setProjectForm({
+      slug: "",
       title: "",
       client: "",
-      category: "Branding",
-      year: "2025",
+      category: "Graphic Designing",
+      year: new Date().getFullYear().toString(),
       summary: "",
-      liveUrl: "",
+      brief: "",
+      role: "",
+      deliverables: "",
+      description: "",
+      technologies: "",
+      features: "",
+      live_url: "",
+      github_url: "",
       cover: "",
+      coverPublicId: "",
     });
     setEditingProject(null);
   }
   function resetTestimonialForm() {
-    setTestimonialForm({ quote: "", name: "", role: "", avatar: "" });
+    setTestimonialForm({ quote: "", name: "", role: "", avatar: "", avatarPublicId: "" });
     setEditingTestimonial(null);
   }
 
+  /* ── Image upload helpers ── */
+  async function handleImageUpload(file: File, folder: string): Promise<{ url: string; publicId?: string } | null> {
+    try {
+      const url = await uploadImage(file, folder);
+      return { url };
+    } catch {
+      addToast("Failed to upload image");
+      return null;
+    }
+  }
+
+  function parseJsonArray(input: string): string[] {
+    if (!input.trim()) return [];
+    try {
+      const parsed = JSON.parse(input);
+      if (Array.isArray(parsed)) return parsed.filter((s): s is string => typeof s === "string");
+      return [];
+    } catch {
+      return input.split(",").map((s) => s.trim()).filter(Boolean);
+    }
+  }
+
+  /* ── Service CRUD ── */
   function openAddService() {
     resetServiceForm();
     setServiceModal(true);
   }
-  function openEditService(i: number) {
+  function openEditService(service: Service) {
     setServiceForm({
-      title: servicesList[i].title,
-      description: servicesList[i].description,
-      icon: servicesList[i].icon,
+      title: service.title,
+      description: service.description,
+      icon: service.icon,
     });
-    setEditingService(i);
+    setEditingService(service);
     setServiceModal(true);
   }
-  function saveService() {
-    if (editingService !== null) {
-      const next = [...servicesList];
-      next[editingService] = { ...next[editingService], ...serviceForm };
-      setServicesList(next);
-      addToast("Service updated successfully");
-    } else {
-      setServicesList([...servicesList, { ...serviceForm, icon: serviceForm.icon || "Star" }]);
-      addToast("Service added successfully");
+  async function saveService() {
+    try {
+      if (editingService) {
+        await updateService(editingService.id, {
+          icon: serviceForm.icon || "Star",
+          title: serviceForm.title,
+          description: serviceForm.description,
+        });
+        addToast("Service updated successfully");
+      } else {
+        await addService({
+          icon: serviceForm.icon || "Star",
+          title: serviceForm.title,
+          description: serviceForm.description,
+        });
+        addToast("Service added successfully");
+      }
+      setServiceModal(false);
+      resetServiceForm();
+    } catch {
+      addToast("Failed to save service");
     }
-    setServiceModal(false);
-    resetServiceForm();
   }
 
+  /* ── Project CRUD ── */
   function openAddProject() {
     resetProjectForm();
     setProjectModal(true);
   }
-  function openEditProject(i: number) {
-    const p = projectsList[i];
+  function openEditProject(project: Project) {
     setProjectForm({
-      title: p.title,
-      client: p.client,
-      category: p.category,
-      year: p.year,
-      summary: p.summary,
-      liveUrl: p.liveUrl ?? "",
-      cover: p.cover ?? "",
+      slug: project.slug,
+      title: project.title,
+      client: project.client,
+      category: project.category,
+      year: project.year,
+      summary: project.summary,
+      brief: project.brief,
+      role: project.role,
+      deliverables: Array.isArray(project.deliverables) ? project.deliverables.join(", ") : "",
+      description: project.description || "",
+      technologies: Array.isArray(project.technologies) ? project.technologies.join(", ") : "",
+      features: Array.isArray(project.features) ? project.features.join(", ") : "",
+      live_url: project.live_url || "",
+      github_url: project.github_url || "",
+      cover: project.cover,
+      coverPublicId: "",
     });
-    setEditingProject(i);
+    setEditingProject(project);
     setProjectModal(true);
   }
-  function saveProject() {
-    const base = {
-      slug: projectForm.title.toLowerCase().replace(/\s+/g, "-"),
-      cover: projectsList[0]?.cover ?? "",
-      brief: "",
-      role: "",
-      deliverables: [],
-    };
-    if (editingProject !== null) {
-      const next = [...projectsList];
-      next[editingProject] = { ...next[editingProject], ...projectForm };
-      setProjectsList(next);
-      addToast("Project updated successfully");
-    } else {
-      setProjectsList([...projectsList, { ...base, ...projectForm } as Project]);
-      addToast("Project added successfully");
+  async function saveProject() {
+    try {
+      const projectData = {
+        slug: projectForm.slug || projectForm.title.toLowerCase().replace(/\s+/g, "-"),
+        title: projectForm.title,
+        client: projectForm.client,
+        category: projectForm.category,
+        year: projectForm.year,
+        cover: projectForm.cover,
+        summary: projectForm.summary,
+        brief: projectForm.brief,
+        role: projectForm.role,
+        deliverables: parseJsonArray(projectForm.deliverables),
+        description: projectForm.description,
+        technologies: parseJsonArray(projectForm.technologies),
+        features: parseJsonArray(projectForm.features),
+        live_url: projectForm.live_url || null,
+        github_url: projectForm.github_url || null,
+      };
+
+      if (editingProject) {
+        await updateProject(editingProject.id, projectData);
+        addToast("Project updated successfully");
+      } else {
+        await addProject(projectData);
+        addToast("Project added successfully");
+      }
+      setProjectModal(false);
+      resetProjectForm();
+    } catch {
+      addToast("Failed to save project");
     }
-    setProjectModal(false);
-    resetProjectForm();
   }
 
+  /* ── Testimonial CRUD ── */
   function openAddTestimonial() {
     resetTestimonialForm();
     setTestimonialModal(true);
   }
-  function openEditTestimonial(i: number) {
-    const t = testimonialsList[i];
-    setTestimonialForm({ quote: t.quote, name: t.name, role: t.role, avatar: t.avatar ?? "" });
-    setEditingTestimonial(i);
+  function openEditTestimonial(testimonial: Testimonial) {
+    setTestimonialForm({ quote: testimonial.quote, name: testimonial.name, role: testimonial.role, avatar: testimonial.avatar ?? "", avatarPublicId: "" });
+    setEditingTestimonial(testimonial);
     setTestimonialModal(true);
   }
-  function saveTestimonial() {
-    if (editingTestimonial !== null) {
-      const next = [...testimonialsList];
-      next[editingTestimonial] = { ...next[editingTestimonial], ...testimonialForm };
-      setTestimonialsList(next);
-      addToast("Testimonial updated successfully");
-    } else {
-      setTestimonialsList([...testimonialsList, { ...testimonialForm }]);
-      addToast("Testimonial added successfully");
+  async function saveTestimonial() {
+    try {
+      if (editingTestimonial) {
+        await updateTestimonial(editingTestimonial.id, {
+          quote: testimonialForm.quote,
+          name: testimonialForm.name,
+          role: testimonialForm.role,
+          avatar: testimonialForm.avatar || undefined,
+        });
+        addToast("Testimonial updated successfully");
+      } else {
+        await addTestimonial({
+          quote: testimonialForm.quote,
+          name: testimonialForm.name,
+          role: testimonialForm.role,
+          avatar: testimonialForm.avatar || undefined,
+        });
+        addToast("Testimonial added successfully");
+      }
+      setTestimonialModal(false);
+      resetTestimonialForm();
+    } catch {
+      addToast("Failed to save testimonial");
     }
-    setTestimonialModal(false);
-    resetTestimonialForm();
   }
 
   /* ── Sidebar component ── */
@@ -280,7 +396,8 @@ function AdminPage() {
             type="button"
             title={collapsed ? "Log out" : undefined}
             onClick={() => {
-              window.location.href = "/";
+              localStorage.removeItem("admin");
+              window.location.href = "/login";
             }}
             className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-muted-foreground transition-all hover:bg-destructive/10 hover:text-destructive ${collapsed ? "justify-center" : ""}`}
           >
@@ -361,7 +478,7 @@ function AdminPage() {
         </main>
       </div>
 
-      {/* ── Modals ── */}
+      {/* ── Service Modals ── */}
       <SidePanel
         open={serviceModal}
         onClose={() => {
@@ -420,16 +537,21 @@ function AdminPage() {
       <ConfirmDialog
         open={deleteServiceTarget !== null}
         onClose={() => setDeleteServiceTarget(null)}
-        onConfirm={() => {
-          if (deleteServiceTarget !== null) {
-            setServicesList(servicesList.filter((_, i) => i !== deleteServiceTarget));
-            addToast("Service deleted");
+        onConfirm={async () => {
+          if (deleteServiceTarget) {
+            try {
+              await deleteService(deleteServiceTarget.id);
+              addToast("Service deleted");
+            } catch {
+              addToast("Failed to delete service");
+            }
           }
         }}
         title="Delete service"
         message="Are you sure you want to delete this service? This action cannot be undone."
       />
 
+      {/* ── Project Modals ── */}
       <SidePanel
         open={projectModal}
         onClose={() => {
@@ -452,9 +574,10 @@ function AdminPage() {
             <button
               type="button"
               onClick={saveProject}
-              className="rounded-full bg-primary px-5 py-2 text-sm font-medium text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:bg-accent hover:shadow-xl hover:shadow-primary/30"
+              disabled={uploadLoading}
+              className="rounded-full bg-primary px-5 py-2 text-sm font-medium text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:bg-accent hover:shadow-xl hover:shadow-primary/30 disabled:opacity-50"
             >
-              Save
+              {uploadLoading ? <Loader2 className="h-4 w-4 animate-spin inline" /> : "Save"}
             </button>
           </div>
         }
@@ -478,22 +601,27 @@ function AdminPage() {
                 type="file"
                 accept="image/*"
                 className="hidden"
-                onChange={(e) => {
+                onChange={async (e) => {
                   const file = e.target.files?.[0];
                   if (!file) return;
-                  const reader = new FileReader();
-                  reader.onload = (ev) =>
-                    setProjectForm({ ...projectForm, cover: ev.target?.result as string });
-                  reader.readAsDataURL(file);
+                  const result = await handleImageUpload(file, "portfolio/covers");
+                  if (result) {
+                    setProjectForm({ ...projectForm, cover: result.url, coverPublicId: result.publicId || "" });
+                  }
                 }}
               />
             </label>
+            {uploadLoading && (
+              <div className="flex items-center gap-2 text-xs text-muted-foreground mt-2">
+                <Loader2 className="h-3 w-3 animate-spin" /> Uploading...
+              </div>
+            )}
           </FormField>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <FormField label="Project title" required>
               <Input
                 value={projectForm.title}
-                onChange={(v) => setProjectForm({ ...projectForm, title: v })}
+                onChange={(v) => setProjectForm({ ...projectForm, title: v, slug: v.toLowerCase().replace(/\s+/g, "-") })}
                 placeholder="e.g. Coastal List"
               />
             </FormField>
@@ -505,29 +633,26 @@ function AdminPage() {
               />
             </FormField>
           </div>
-          <FormField label="Live URL">
+          <FormField label="Slug" required>
             <Input
-              value={projectForm.liveUrl}
-              onChange={(v) => setProjectForm({ ...projectForm, liveUrl: v })}
-              placeholder="https://example.com"
+              value={projectForm.slug}
+              onChange={(v) => setProjectForm({ ...projectForm, slug: v })}
+              placeholder="auto-generated-from-title"
             />
           </FormField>
-          <div className="grid grid-cols-2 gap-4">
-            <FormField label="Category">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <FormField label="Category" required>
               <select
                 value={projectForm.category}
                 onChange={(e) => setProjectForm({ ...projectForm, category: e.target.value })}
                 className="w-full rounded-xl border border-border-strong bg-background px-4 py-2.5 text-sm text-foreground outline-none focus:border-primary focus:ring-1 focus:ring-primary/40"
               >
-                <option>Branding</option>
-                <option>Editorial</option>
-                <option>Packaging</option>
-                <option>Web</option>
-                <option>Illustration</option>
-                <option>Motion</option>
+                {servicesList.map((s) => (
+                  <option key={s.id} value={s.title}>{s.title}</option>
+                ))}
               </select>
             </FormField>
-            <FormField label="Year">
+            <FormField label="Year" required>
               <Input
                 value={projectForm.year}
                 onChange={(v) => setProjectForm({ ...projectForm, year: v })}
@@ -535,30 +660,95 @@ function AdminPage() {
               />
             </FormField>
           </div>
+          <FormField label="Role">
+            <Input
+              value={projectForm.role}
+              onChange={(v) => setProjectForm({ ...projectForm, role: v })}
+              placeholder="e.g. Identity Design, Art Direction"
+            />
+          </FormField>
           <FormField label="Summary" required>
             <Input
               value={projectForm.summary}
               onChange={(v) => setProjectForm({ ...projectForm, summary: v })}
               placeholder="Brief project summary"
+              rows={2}
+            />
+          </FormField>
+          <FormField label="Brief">
+            <Input
+              value={projectForm.brief}
+              onChange={(v) => setProjectForm({ ...projectForm, brief: v })}
+              placeholder="Detailed project brief"
               rows={3}
             />
           </FormField>
+          <FormField label="Description">
+            <Input
+              value={projectForm.description}
+              onChange={(v) => setProjectForm({ ...projectForm, description: v })}
+              placeholder="Full project description"
+              rows={3}
+            />
+          </FormField>
+          <FormField label="Deliverables (comma separated)">
+            <Input
+              value={projectForm.deliverables}
+              onChange={(v) => setProjectForm({ ...projectForm, deliverables: v })}
+              placeholder="Logo, Stationery, Signage"
+            />
+          </FormField>
+          <FormField label="Technologies (comma separated)">
+            <Input
+              value={projectForm.technologies}
+              onChange={(v) => setProjectForm({ ...projectForm, technologies: v })}
+              placeholder="Figma, React, Next.js"
+            />
+          </FormField>
+          <FormField label="Features (comma separated)">
+            <Input
+              value={projectForm.features}
+              onChange={(v) => setProjectForm({ ...projectForm, features: v })}
+              placeholder="Feature 1, Feature 2"
+            />
+          </FormField>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <FormField label="Live URL">
+              <Input
+                value={projectForm.live_url}
+                onChange={(v) => setProjectForm({ ...projectForm, live_url: v })}
+                placeholder="https://example.com"
+              />
+            </FormField>
+            <FormField label="GitHub URL">
+              <Input
+                value={projectForm.github_url}
+                onChange={(v) => setProjectForm({ ...projectForm, github_url: v })}
+                placeholder="https://github.com/..."
+              />
+            </FormField>
+          </div>
         </div>
       </SidePanel>
 
       <ConfirmDialog
         open={deleteProjectTarget !== null}
         onClose={() => setDeleteProjectTarget(null)}
-        onConfirm={() => {
-          if (deleteProjectTarget !== null) {
-            setProjectsList(projectsList.filter((_, i) => i !== deleteProjectTarget));
-            addToast("Project deleted");
+        onConfirm={async () => {
+          if (deleteProjectTarget) {
+            try {
+              await deleteProject(deleteProjectTarget.id);
+              addToast("Project deleted");
+            } catch {
+              addToast("Failed to delete project");
+            }
           }
         }}
         title="Delete project"
         message="Are you sure you want to delete this project? This action cannot be undone."
       />
 
+      {/* ── Testimonial Modals ── */}
       <SidePanel
         open={testimonialModal}
         onClose={() => {
@@ -581,15 +771,16 @@ function AdminPage() {
             <button
               type="button"
               onClick={saveTestimonial}
-              className="rounded-full bg-primary px-5 py-2 text-sm font-medium text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:bg-accent hover:shadow-xl hover:shadow-primary/30"
+              disabled={uploadLoading}
+              className="rounded-full bg-primary px-5 py-2 text-sm font-medium text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:bg-accent hover:shadow-xl hover:shadow-primary/30 disabled:opacity-50"
             >
-              Save
+              {uploadLoading ? <Loader2 className="h-4 w-4 animate-spin inline" /> : "Save"}
             </button>
           </>
         }
       >
         <div className="space-y-4">
-          <FormField label="Avatar">
+          <FormField label="Avatar (optional)">
             <label className="flex cursor-pointer flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-border-strong bg-background/50 px-4 py-6 text-center transition-all hover:border-primary hover:bg-primary/5">
               {testimonialForm.avatar ? (
                 <img
@@ -607,16 +798,21 @@ function AdminPage() {
                 type="file"
                 accept="image/*"
                 className="hidden"
-                onChange={(e) => {
+                onChange={async (e) => {
                   const file = e.target.files?.[0];
                   if (!file) return;
-                  const reader = new FileReader();
-                  reader.onload = (ev) =>
-                    setTestimonialForm({ ...testimonialForm, avatar: ev.target?.result as string });
-                  reader.readAsDataURL(file);
+                  const result = await handleImageUpload(file, "portfolio/avatars");
+                  if (result) {
+                    setTestimonialForm({ ...testimonialForm, avatar: result.url, avatarPublicId: result.publicId || "" });
+                  }
                 }}
               />
             </label>
+            {uploadLoading && (
+              <div className="flex items-center gap-2 text-xs text-muted-foreground mt-2">
+                <Loader2 className="h-3 w-3 animate-spin" /> Uploading...
+              </div>
+            )}
           </FormField>
           <FormField label="Client name" required>
             <Input
@@ -646,10 +842,14 @@ function AdminPage() {
       <ConfirmDialog
         open={deleteTestimonialTarget !== null}
         onClose={() => setDeleteTestimonialTarget(null)}
-        onConfirm={() => {
-          if (deleteTestimonialTarget !== null) {
-            setTestimonialsList(testimonialsList.filter((_, i) => i !== deleteTestimonialTarget));
-            addToast("Testimonial deleted");
+        onConfirm={async () => {
+          if (deleteTestimonialTarget) {
+            try {
+              await deleteTestimonial(deleteTestimonialTarget.id);
+              addToast("Testimonial deleted");
+            } catch {
+              addToast("Failed to delete testimonial");
+            }
           }
         }}
         title="Delete testimonial"
@@ -662,14 +862,14 @@ function AdminPage() {
         onClose={() => setViewServiceTarget(null)}
         title="View Service"
       >
-        {viewServiceTarget !== null && servicesList[viewServiceTarget] && (
+        {viewServiceTarget && (
           <div className="space-y-4">
             <div className="rounded-2xl border border-border/60 bg-background/50 p-4">
               <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
                 Service Name
               </p>
               <p className="mt-2 text-lg font-semibold tracking-tight">
-                {servicesList[viewServiceTarget].title}
+                {viewServiceTarget.title}
               </p>
             </div>
             <div className="rounded-2xl border border-border/60 bg-background/50 p-4">
@@ -677,7 +877,7 @@ function AdminPage() {
                 Description
               </p>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                {servicesList[viewServiceTarget].description}
+                {viewServiceTarget.description}
               </p>
             </div>
             <div className="rounded-2xl border border-border/60 bg-background/50 p-4">
@@ -685,7 +885,7 @@ function AdminPage() {
                 Icon
               </p>
               <div className="mt-2 inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-sm text-primary">
-                {servicesList[viewServiceTarget].icon}
+                {viewServiceTarget.icon}
               </div>
             </div>
           </div>
@@ -697,13 +897,13 @@ function AdminPage() {
         onClose={() => setViewProjectTarget(null)}
         title="View Project"
       >
-        {viewProjectTarget !== null && projectsList[viewProjectTarget] && (
+        {viewProjectTarget && (
           <div className="space-y-4">
-            {projectsList[viewProjectTarget].cover && (
+            {viewProjectTarget.cover && (
               <div className="overflow-hidden rounded-2xl border border-border/60">
                 <img
-                  src={projectsList[viewProjectTarget].cover}
-                  alt={projectsList[viewProjectTarget].title}
+                  src={viewProjectTarget.cover}
+                  alt={viewProjectTarget.title}
                   className="h-48 w-full object-cover"
                 />
               </div>
@@ -713,14 +913,14 @@ function AdminPage() {
                 Project Title
               </p>
               <p className="mt-2 text-lg font-semibold tracking-tight">
-                {projectsList[viewProjectTarget].title}
+                {viewProjectTarget.title}
               </p>
             </div>
             <div className="rounded-2xl border border-border/60 bg-background/50 p-4">
               <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
                 Client
               </p>
-              <p className="mt-2 text-sm font-medium">{projectsList[viewProjectTarget].client}</p>
+              <p className="mt-2 text-sm font-medium">{viewProjectTarget.client}</p>
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="rounded-2xl border border-border/60 bg-background/50 p-4">
@@ -728,14 +928,14 @@ function AdminPage() {
                   Category
                 </p>
                 <div className="mt-2 inline-flex items-center rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">
-                  {projectsList[viewProjectTarget].category}
+                  {viewProjectTarget.category}
                 </div>
               </div>
               <div className="rounded-2xl border border-border/60 bg-background/50 p-4">
                 <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
                   Year
                 </p>
-                <p className="mt-2 text-sm font-medium">{projectsList[viewProjectTarget].year}</p>
+                <p className="mt-2 text-sm font-medium">{viewProjectTarget.year}</p>
               </div>
             </div>
             <div className="rounded-2xl border border-border/60 bg-background/50 p-4">
@@ -743,21 +943,21 @@ function AdminPage() {
                 Summary
               </p>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                {projectsList[viewProjectTarget].summary}
+                {viewProjectTarget.summary}
               </p>
             </div>
-            {projectsList[viewProjectTarget].liveUrl && (
+            {viewProjectTarget.live_url && (
               <div className="rounded-2xl border border-border/60 bg-background/50 p-4">
                 <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
                   Live URL
                 </p>
                 <a
-                  href={projectsList[viewProjectTarget].liveUrl}
+                  href={viewProjectTarget.live_url}
                   target="_blank"
                   rel="noreferrer"
                   className="mt-2 inline-flex items-center gap-1.5 text-sm text-primary hover:underline"
                 >
-                  {projectsList[viewProjectTarget].liveUrl}
+                  {viewProjectTarget.live_url}
                   <ExternalLink className="h-3 w-3" />
                 </a>
               </div>
@@ -771,30 +971,30 @@ function AdminPage() {
         onClose={() => setViewTestimonialTarget(null)}
         title="View Testimonial"
       >
-        {viewTestimonialTarget !== null && testimonialsList[viewTestimonialTarget] && (
+        {viewTestimonialTarget && (
           <div className="space-y-4">
             <div className="rounded-2xl border border-border/60 bg-background/50 p-4">
               <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
                 Client Name
               </p>
               <div className="mt-2 flex items-center gap-3">
-                {testimonialsList[viewTestimonialTarget].avatar ? (
+                {viewTestimonialTarget.avatar ? (
                   <img
-                    src={testimonialsList[viewTestimonialTarget].avatar}
+                    src={viewTestimonialTarget.avatar}
                     alt=""
                     className="h-10 w-10 shrink-0 rounded-full object-cover"
                   />
                 ) : (
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary/15 text-sm font-bold text-primary">
-                    {testimonialsList[viewTestimonialTarget].name.charAt(0)}
+                    {viewTestimonialTarget.name.charAt(0)}
                   </span>
                 )}
                 <div>
                   <p className="font-semibold tracking-tight">
-                    {testimonialsList[viewTestimonialTarget].name}
+                    {viewTestimonialTarget.name}
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    {testimonialsList[viewTestimonialTarget].role}
+                    {viewTestimonialTarget.role}
                   </p>
                 </div>
               </div>
@@ -804,7 +1004,7 @@ function AdminPage() {
                 Testimonial
               </p>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                &ldquo;{testimonialsList[viewTestimonialTarget].quote}&rdquo;
+                &ldquo;{viewTestimonialTarget.quote}&rdquo;
               </p>
             </div>
           </div>
@@ -836,11 +1036,14 @@ function AdminPage() {
   /* ─── Tabs ─── */
 
   function ServicesTab() {
-    const columns: Column<{ id: number; title: string; description: string; icon: string }>[] = [
+    const columns: Column<Service>[] = [
       {
         key: "id",
         header: "#",
-        render: (item) => <span className="text-muted-foreground">{(item.id ?? 0) + 1}</span>,
+        render: (item) => {
+          const index = servicesList.findIndex((s) => s.id === item.id);
+          return <span className="text-muted-foreground">{index + 1}</span>;
+        },
       },
       { key: "title", header: "Service" },
       {
@@ -866,15 +1069,21 @@ function AdminPage() {
             </button>
           }
         />
-        <DataTable
-          columns={columns}
-          data={servicesList.map((s, i) => ({ ...s, id: i }))}
-          onView={(item) => setViewServiceTarget(item.id)}
-          onEdit={(item) => openEditService(item.id)}
-          onDelete={(item) => setDeleteServiceTarget(item.id)}
-          hideQuickDelete
-          emptyMessage="No services yet. Add your first service above."
-        />
+        {servicesLoading ? (
+          <div className="flex items-center justify-center py-12">
+            <Loader2 className="h-6 w-6 animate-spin text-primary" />
+          </div>
+        ) : (
+          <DataTable
+            columns={columns}
+            data={servicesList}
+            onView={(item) => setViewServiceTarget(item)}
+            onEdit={(item) => openEditService(item)}
+            onDelete={(item) => setDeleteServiceTarget(item)}
+            hideQuickDelete
+            emptyMessage="No services yet. Add your first service above."
+          />
+        )}
       </div>
     );
   }
@@ -893,11 +1102,14 @@ function AdminPage() {
     const safePage = Math.min(page, totalPages);
     if (safePage !== page) setPage(safePage);
 
-    const columns: Column<Project & { id: number }>[] = [
+    const columns: Column<Project>[] = [
       {
         key: "id",
         header: "#",
-        render: (item) => <span className="text-muted-foreground">{(item.id ?? 0) + 1}</span>,
+        render: (item) => {
+          const index = projectsList.findIndex((p) => p.id === item.id);
+          return <span className="text-muted-foreground">{index + 1}</span>;
+        },
       },
       { key: "title", header: "Project" },
       { key: "client", header: "Client", mobileHidden: true },
@@ -936,35 +1148,41 @@ function AdminPage() {
           }
         />
 
-        {/* Desktop table (hidden on mobile) */}
-        <div className="hidden md:block">
-          <DataTable
-            columns={columns}
-            data={projectsList
-              .slice((safePage - 1) * perPageDesktop, safePage * perPageDesktop)
-              .map((p, i) => ({ ...p, id: (safePage - 1) * perPageDesktop + i }))}
-            onView={(item) => setViewProjectTarget(item.id)}
-            onEdit={(item) => openEditProject(item.id)}
-            onDelete={(item) => setDeleteProjectTarget(item.id)}
-            hideQuickDelete
-            emptyMessage="No projects yet. Add your first project above."
-          />
-        </div>
+        {projectsLoading ? (
+          <div className="flex items-center justify-center py-12">
+            <Loader2 className="h-6 w-6 animate-spin text-primary" />
+          </div>
+        ) : (
+          <>
+            {/* Desktop table */}
+            <div className="hidden md:block">
+              <DataTable
+                columns={columns}
+                data={projectsList
+                  .slice((safePage - 1) * perPageDesktop, safePage * perPageDesktop)}
+                onView={(item) => setViewProjectTarget(item)}
+                onEdit={(item) => openEditProject(item)}
+                onDelete={(item) => setDeleteProjectTarget(item)}
+                hideQuickDelete
+                emptyMessage="No projects yet. Add your first project above."
+              />
+            </div>
 
-        {/* Mobile table (hidden on desktop) */}
-        <div className="md:hidden">
-          <DataTable
-            columns={columns}
-            data={projectsList
-              .slice((safePage - 1) * perPageMobile, safePage * perPageMobile)
-              .map((p, i) => ({ ...p, id: (safePage - 1) * perPageMobile + i }))}
-            onView={(item) => setViewProjectTarget(item.id)}
-            onEdit={(item) => openEditProject(item.id)}
-            onDelete={(item) => setDeleteProjectTarget(item.id)}
-            hideQuickDelete
-            emptyMessage="No projects yet. Add your first project above."
-          />
-        </div>
+            {/* Mobile table */}
+            <div className="md:hidden">
+              <DataTable
+                columns={columns}
+                data={projectsList
+                  .slice((safePage - 1) * perPageMobile, safePage * perPageMobile)}
+                onView={(item) => setViewProjectTarget(item)}
+                onEdit={(item) => openEditProject(item)}
+                onDelete={(item) => setDeleteProjectTarget(item)}
+                hideQuickDelete
+                emptyMessage="No projects yet. Add your first project above."
+              />
+            </div>
+          </>
+        )}
 
         {/* Pagination */}
         {totalPages > 1 && (
@@ -1012,11 +1230,14 @@ function AdminPage() {
   }
 
   function TestimonialsTab() {
-    const columns: Column<{ id: number; name: string; role: string; quote: string }>[] = [
+    const columns: Column<Testimonial>[] = [
       {
         key: "id",
         header: "#",
-        render: (item) => <span className="text-muted-foreground">{(item.id ?? 0) + 1}</span>,
+        render: (item) => {
+          const index = testimonialsList.findIndex((t) => t.id === item.id);
+          return <span className="text-muted-foreground">{index + 1}</span>;
+        },
       },
       { key: "name", header: "Name" },
       { key: "role", header: "Role", mobileHidden: true },
@@ -1038,29 +1259,51 @@ function AdminPage() {
             </button>
           }
         />
-        <DataTable
-          columns={columns}
-          data={testimonialsList.map((t, i) => ({ ...t, id: i }))}
-          onView={(item) => setViewTestimonialTarget(item.id)}
-          onEdit={(item) => openEditTestimonial(item.id)}
-          onDelete={(item) => setDeleteTestimonialTarget(item.id)}
-          hideQuickDelete
-          emptyMessage="No testimonials yet."
-        />
+        {testimonialsLoading ? (
+          <div className="flex items-center justify-center py-12">
+            <Loader2 className="h-6 w-6 animate-spin text-primary" />
+          </div>
+        ) : (
+          <DataTable
+            columns={columns}
+            data={testimonialsList}
+            onView={(item) => setViewTestimonialTarget(item)}
+            onEdit={(item) => openEditTestimonial(item)}
+            onDelete={(item) => setDeleteTestimonialTarget(item)}
+            hideQuickDelete
+            emptyMessage="No testimonials yet."
+          />
+        )}
       </div>
     );
   }
 
   function SettingsTab() {
-    const [heroImage, setHeroImage] = useState(designer.portrait);
-    const [email, setEmail] = useState(designer.email);
-    const [socialLinks, setSocialLinks] = useState(designer.socials.map((s) => ({ ...s })));
+    const [heroImage, setHeroImage] = useState(designerData.portrait);
+    const [heroPublicId, setHeroPublicId] = useState("");
+    const [email, setEmail] = useState(designerData.email);
+    const [socialLinks, setSocialLinks] = useState(designerData.socials.map((s) => ({ ...s })));
     const [saved, setSaved] = useState(false);
+    const [saving, setSaving] = useState(false);
 
-    function handleSave() {
-      setSaved(true);
-      addToast("Settings saved successfully");
-      setTimeout(() => setSaved(false), 2000);
+    async function handleSave() {
+      setSaving(true);
+      try {
+        await updateSettings({
+          ...designerData,
+          portrait: heroImage,
+          email,
+          whatsappNumber,
+          socials: socialLinks,
+        });
+        setSaved(true);
+        addToast("Settings saved successfully");
+        setTimeout(() => setSaved(false), 2000);
+      } catch {
+        addToast("Failed to save settings");
+      } finally {
+        setSaving(false);
+      }
     }
 
     return (
@@ -1098,12 +1341,14 @@ function AdminPage() {
                     type="file"
                     accept="image/*"
                     className="hidden"
-                    onChange={(e) => {
+                    onChange={async (e) => {
                       const file = e.target.files?.[0];
                       if (!file) return;
-                      const reader = new FileReader();
-                      reader.onload = (ev) => setHeroImage(ev.target?.result as string);
-                      reader.readAsDataURL(file);
+                      const result = await handleImageUpload(file, "portfolio/hero");
+                      if (result) {
+                        setHeroImage(result.url);
+                        setHeroPublicId(result.publicId || "");
+                      }
                     }}
                   />
                 </label>
@@ -1112,6 +1357,7 @@ function AdminPage() {
                     type="button"
                     onClick={() => {
                       setHeroImage("");
+                      setHeroPublicId("");
                       addToast("Hero image removed");
                     }}
                     className="absolute top-2 right-2 grid h-7 w-7 place-items-center rounded-full bg-destructive/90 text-destructive-foreground shadow-lg transition-all hover:bg-destructive"
@@ -1120,6 +1366,11 @@ function AdminPage() {
                   </button>
                 )}
               </div>
+              {uploadLoading && (
+                <div className="flex items-center gap-2 text-xs text-muted-foreground mt-2">
+                  <Loader2 className="h-3 w-3 animate-spin" /> Uploading...
+                </div>
+              )}
             </FormField>
           </div>
         </div>
@@ -1175,9 +1426,10 @@ function AdminPage() {
           <button
             type="button"
             onClick={handleSave}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-2.5 text-sm font-medium text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:bg-accent hover:shadow-xl hover:shadow-primary/30 sm:w-auto"
+            disabled={saving}
+            className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-2.5 text-sm font-medium text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:bg-accent hover:shadow-xl hover:shadow-primary/30 sm:w-auto disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {saved ? "Saved!" : "Save settings"}
+            {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : saved ? "Saved!" : "Save settings"}
           </button>
         </div>
       </div>

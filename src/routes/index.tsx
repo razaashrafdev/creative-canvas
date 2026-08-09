@@ -9,22 +9,27 @@ import { TestimonialSlider } from "@/components/portfolio/TestimonialSlider";
 import { MagneticAnchor } from "@/components/portfolio/MagneticButton";
 import { Marquee } from "@/components/portfolio/Marquee";
 import { Reveal, RevealStagger, revealItem } from "@/components/portfolio/Reveal";
-import { process, designer } from "@/content/portfolio";
+import { process } from "@/content/portfolio";
 import { OrangeBlobs } from "@/components/portfolio/OrangeBlobs";
+import { useSettings } from "@/hooks/useSettings";
 
 export const Route = createFileRoute("/")({
   component: LandingPage,
 });
 
 const marqueeWords = [
-  "Brand Identity",
-  "Editorial",
-  "Packaging",
-  "Art Direction",
-  "Type Design",
-  "Motion",
-  "Print",
-  "Web",
+  "Web Development",
+  "Graphic Designing",
+  "Social Media Marketing",
+  "App Development",
+  "Branding",
+  "Campaigns",
+  "WordPress",
+  "Logo Design",
+  "Content Marketing",
+  "Shopify",
+  "Print Design",
+  "Ads Management",
 ];
 
 function LandingPage() {
@@ -62,12 +67,12 @@ function ServicesSection() {
         eyebrow="Services"
         title={
           <>
-            Six ways I can help
+            Three ways I can help
             <br />
             you look like you should.
           </>
         }
-        description="I offer a focused set of services, sized for a solo studio. Every engagement runs through me from first call to final files."
+        description="I offer a focused set of services — graphic design, web & app development, and social media marketing. Every engagement runs through me from first call to final files."
       />
       <ServicesGrid />
     </section>
@@ -189,7 +194,7 @@ function WorkSection() {
 
 function TestimonialsSection() {
   return (
-    <section id="testimonials" className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:py-32">
+    <section id="testimonials" className="mx-auto max-w-7xl px-4 pt-8 pb-24 sm:px-6 lg:pt-8 lg:py-32">
       <SectionHeader eyebrow="Kind Words" title="Trusted by builders." />
       <TestimonialSlider />
     </section>
@@ -197,8 +202,10 @@ function TestimonialsSection() {
 }
 
 function CTASection() {
+  const { designer } = useSettings();
+
   return (
-    <section id="cta" className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:py-32">
+    <section id="cta" className="mx-auto max-w-7xl px-4 pt-16 pb-16 sm:px-6 lg:pt-20 lg:pb-20">
       <Reveal>
         <div className="relative overflow-hidden rounded-[2rem] border border-primary/30 bg-gradient-to-br from-primary/20 via-primary/5 to-transparent p-10 sm:p-16">
           <div
@@ -210,7 +217,7 @@ function CTASection() {
               <p className="text-xs uppercase tracking-[0.2em] text-primary">Say hello</p>
               <h2 className="mt-4 text-balance text-4xl font-semibold leading-tight tracking-tight sm:text-5xl md:text-6xl">
                 Have a project? <br />
-                <span className="text-gradient-orange">Let's make it inevitable.</span>
+                <span className="text-gradient-orange">Let&apos;s make it inevitable.</span>
               </h2>
             </div>
             <div className="flex flex-col gap-3 md:items-center">
