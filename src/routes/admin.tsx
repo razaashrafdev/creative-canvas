@@ -1,4 +1,4 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute, redirect, useRouter } from "@tanstack/react-router";
 import { useState, useCallback } from "react";
 import {
   Briefcase,
@@ -32,10 +32,11 @@ import { useServices, type Service } from "@/hooks/useServices";
 import { useTestimonials, type Testimonial } from "@/hooks/useTestimonials";
 import { useSettings } from "@/hooks/useSettings";
 import { useUpload } from "@/hooks/useUpload";
+import { getAdminFromStorage, clearAdminStorage } from "@/lib/auth";
 
 export const Route = createFileRoute("/admin")({
   beforeLoad: () => {
-    const admin = localStorage.getItem("admin");
+    const admin = getAdminFromStorage();
     if (!admin) {
       throw redirect({ to: "/login" });
     }
@@ -80,6 +81,7 @@ type ProjectForm = {
 type TestimonialForm = { quote: string; name: string; role: string; avatar: string; avatarPublicId: string };
 
 function AdminPage() {
+  const router = useRouter();
   const [tab, setTab] = useState<Tab>("services");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
@@ -396,8 +398,8 @@ function AdminPage() {
             type="button"
             title={collapsed ? "Log out" : undefined}
             onClick={() => {
-              localStorage.removeItem("admin");
-              window.location.href = "/login";
+              clearAdminStorage();
+              router.navigate({ to: "/login" });
             }}
             className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-muted-foreground transition-all hover:bg-destructive/10 hover:text-destructive ${collapsed ? "justify-center" : ""}`}
           >

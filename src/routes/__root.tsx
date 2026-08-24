@@ -64,6 +64,21 @@ function NotFoundComponent() {
 }
 
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+  if (
+    error &&
+    typeof error === "object" &&
+    "isRedirect" in error &&
+    (error as { isRedirect: boolean }).isRedirect
+  ) {
+    throw error;
+  }
+
+  const message = error instanceof Error ? error.message : "";
+  if (message.includes("localStorage") || message.includes("admin")) {
+    window.location.href = "/login";
+    return null;
+  }
+
   console.error(error);
   const router = useRouter();
 
